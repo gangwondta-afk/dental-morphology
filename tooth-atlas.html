@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>치아 도감 · 3D 구강 해부학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0b1a33;
+    --bg-panel:#0f2340;
+    --bg-panel-2:#122a4c;
+    --grid-line:rgba(95,212,232,0.08);
+    --ink:#eaf2f8;
+    --ink-muted:#8fa4bd;
+    --accent-cyan:#5fd4e8;
+    --accent-cyan-dim:rgba(95,212,232,0.16);
+    --accent-amber:#f2b341;
+    --accent-coral:#ff6b5b;
+    --line-dash:rgba(95,212,232,0.35);
+
+    --c-enamel:#f5fafc;
+    --c-dentin:#e8c99a;
+    --c-pulp:#e15a50;
+    --c-cementum:#c99a4a;
+    --c-ligament:#a5645f;
+    --c-bone:#c9b896;
+    --c-gingiva:#e39aa6;
+
+    --radius-card:14px;
+    --serif:'Gowun Batang', 'Noto Serif KR', serif;
+    --sans:'Noto Sans KR', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    position:relative;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  #grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent-cyan); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--accent-cyan);}
+  h1,h2,h3{font-family:var(--serif); font-weight:700; margin:0 0 .4em;}
+  .section-title{font-size:clamp(28px,4vw,42px); color:var(--ink);}
+  .section-sub{color:var(--ink-muted); max-width:640px; font-size:15.5px;}
+  section{position:relative; z-index:1; padding:96px 0;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,26,51,0.82);
+    border-bottom:1px solid rgba(95,212,232,0.15);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:0 24px;
+    height:60px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--serif); font-weight:700; font-size:18px; text-decoration:none;}
+  .brand-mark{
+    width:30px; height:30px; border:1px solid var(--accent-cyan); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+  .nav-links{display:flex; gap:6px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none; font-size:13.5px; color:var(--ink-muted); padding:8px 14px; border-radius:999px;
+    transition:color .2s, background .2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--ink); background:var(--bg-panel-2);}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:80px 0 60px;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;}
+  @media (max-width:880px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(38px,6vw,64px); line-height:1.08; letter-spacing:-0.01em;}
+  .hero h1 em{font-style:normal; color:var(--accent-cyan);}
+  .hero p{color:var(--ink-muted); font-size:17px; max-width:520px; margin:18px 0 30px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--sans); font-weight:600; font-size:14.5px; cursor:pointer;
+    border-radius:10px; padding:13px 22px; border:1px solid transparent;
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    transition:transform .15s, background .2s, border-color .2s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--accent-cyan); color:#06182c;}
+  .btn-primary:hover{background:#7fe0f0;}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:rgba(234,242,248,0.25);}
+  .btn-ghost:hover{border-color:var(--accent-cyan); color:var(--accent-cyan);}
+  .btn:focus-visible{outline:2px solid var(--accent-cyan); outline-offset:2px;}
+
+  .hero-figure{
+    position:relative; border:1px dashed var(--line-dash); border-radius:var(--radius-card);
+    background:var(--bg-panel); aspect-ratio:1/1; overflow:hidden;
+  }
+  .hero-figure canvas{width:100%; height:100%; display:block; cursor:grab;}
+  .hero-figure canvas:active{cursor:grabbing;}
+  .corner-tag{
+    position:absolute; font-family:var(--mono); font-size:10.5px; color:var(--accent-cyan);
+    letter-spacing:.06em; background:rgba(11,26,51,0.75); padding:4px 8px; border-radius:4px;
+  }
+  .corner-tag.tl{top:10px; left:10px;} .corner-tag.br{bottom:10px; right:10px;}
+
+  /* ---------- SPECIMEN CARD (used in types + structure) ---------- */
+  .specimen-card{
+    border:1px dashed var(--line-dash); border-radius:var(--radius-card);
+    background:var(--bg-panel); padding:14px; position:relative;
+  }
+  .specimen-card .corner{
+    position:absolute; width:14px; height:14px; border-color:var(--accent-cyan); pointer-events:none;
+  }
+  .specimen-card .corner.tl{top:8px; left:8px; border-top:2px solid var(--accent-cyan); border-left:2px solid var(--accent-cyan);}
+  .specimen-card .corner.tr{top:8px; right:8px; border-top:2px solid var(--accent-cyan); border-right:2px solid var(--accent-cyan);}
+  .specimen-card .corner.bl{bottom:8px; left:8px; border-bottom:2px solid var(--accent-cyan); border-left:2px solid var(--accent-cyan);}
+  .specimen-card .corner.br{bottom:8px; right:8px; border-bottom:2px solid var(--accent-cyan); border-right:2px solid var(--accent-cyan);}
+  .viewer-canvas-wrap{position:relative; border-radius:8px; overflow:hidden; background:radial-gradient(ellipse at 50% 40%, #14304f 0%, #0b1a33 75%);}
+  .viewer-canvas-wrap canvas{width:100%; height:100%; display:block; touch-action:none; cursor:grab;}
+  .viewer-canvas-wrap canvas:active{cursor:grabbing;}
+  .drag-hint{
+    position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);
+    background:rgba(11,26,51,0.7); padding:4px 10px; border-radius:999px; pointer-events:none;
+    display:flex; align-items:center; gap:6px; white-space:nowrap;
+  }
+
+  /* ---------- TYPES SECTION ---------- */
+  .type-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:40px;}
+  @media (max-width:980px){ .type-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .type-grid{grid-template-columns:1fr;} }
+  .type-card .viewer-canvas-wrap{height:190px;}
+  .type-meta{padding:14px 4px 4px;}
+  .type-index{font-family:var(--mono); font-size:11px; color:var(--accent-amber); letter-spacing:.08em;}
+  .type-name{font-family:var(--serif); font-size:20px; margin:4px 0 2px;}
+  .type-name-en{font-family:var(--mono); font-size:11px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:.06em;}
+  .type-role{font-size:13.5px; color:var(--ink-muted); margin-top:8px; min-height:64px;}
+  .stat-row{display:flex; gap:14px; margin-top:10px; padding-top:10px; border-top:1px dashed rgba(95,212,232,0.2); font-family:var(--mono); font-size:11px; color:var(--ink-muted);}
+  .stat-row b{color:var(--ink); display:block; font-family:var(--sans); font-size:13px; font-weight:700;}
+
+  /* ---------- STRUCTURE SECTION ---------- */
+  .structure-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:26px; margin-top:40px; align-items:start;}
+  @media (max-width:940px){ .structure-grid{grid-template-columns:1fr;} }
+  .structure-card .viewer-canvas-wrap{height:520px;}
+  @media (max-width:600px){ .structure-card .viewer-canvas-wrap{height:400px;} }
+  .toggle-row{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
+  .chip{
+    font-family:var(--mono); font-size:11.5px; padding:7px 12px; border-radius:999px;
+    border:1px solid rgba(234,242,248,0.2); background:transparent; color:var(--ink-muted); cursor:pointer;
+    transition:all .15s;
+  }
+  .chip:hover{border-color:var(--accent-cyan); color:var(--ink);}
+  .chip.active{background:var(--accent-cyan); color:#06182c; border-color:var(--accent-cyan); font-weight:600;}
+  .chip:focus-visible{outline:2px solid var(--accent-cyan); outline-offset:2px;}
+
+  .legend-panel{border:1px dashed var(--line-dash); border-radius:var(--radius-card); background:var(--bg-panel); padding:20px;}
+  .legend-panel h3{font-size:14px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-muted); margin-bottom:14px; font-weight:600;}
+  .legend-list{list-style:none; margin:0 0 20px; padding:0; display:flex; flex-direction:column; gap:4px;}
+  .legend-item{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px;
+    background:transparent; border:1px solid transparent; cursor:pointer; width:100%; text-align:left;
+    font-family:var(--sans); font-size:14px; color:var(--ink); transition:background .15s, border-color .15s;
+  }
+  .legend-item:hover{background:var(--bg-panel-2);}
+  .legend-item.active{background:var(--bg-panel-2); border-color:var(--accent-cyan);}
+  .legend-swatch{width:14px; height:14px; border-radius:4px; flex-shrink:0; border:1px solid rgba(0,0,0,0.25);}
+  .legend-item small{color:var(--ink-muted); font-family:var(--mono); font-size:10.5px; margin-left:auto;}
+
+  .info-panel{border-top:1px dashed rgba(95,212,232,0.25); padding-top:16px; min-height:150px;}
+  .info-panel .ip-title{font-family:var(--serif); font-size:22px; margin-bottom:2px;}
+  .info-panel .ip-title-en{font-family:var(--mono); font-size:11px; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px; display:block;}
+  .info-panel p{font-size:14.5px; color:var(--ink-muted); margin:0;}
+  .info-panel .ip-placeholder{color:var(--ink-muted); font-size:14px; font-style:normal;}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-card{
+    max-width:640px; margin:40px auto 0; border:1px dashed var(--line-dash); border-radius:var(--radius-card);
+    background:var(--bg-panel); padding:32px;
+  }
+  .quiz-progress{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; font-family:var(--mono); font-size:12px; color:var(--ink-muted);}
+  .quiz-bar{height:4px; background:var(--bg-panel-2); border-radius:2px; overflow:hidden; margin-bottom:26px;}
+  .quiz-bar-fill{height:100%; background:var(--accent-cyan); border-radius:2px; transition:width .3s;}
+  .quiz-question{font-family:var(--serif); font-size:21px; margin-bottom:20px; line-height:1.4;}
+  .quiz-options{display:flex; flex-direction:column; gap:10px;}
+  .quiz-option{
+    text-align:left; padding:14px 16px; border-radius:10px; border:1px solid rgba(234,242,248,0.18);
+    background:var(--bg-panel-2); color:var(--ink); font-family:var(--sans); font-size:14.5px; cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .quiz-option:hover:not(:disabled){border-color:var(--accent-cyan);}
+  .quiz-option:focus-visible{outline:2px solid var(--accent-cyan); outline-offset:2px;}
+  .quiz-option.correct{border-color:var(--accent-cyan); background:rgba(95,212,232,0.14); font-weight:600;}
+  .quiz-option.wrong{border-color:var(--accent-coral); background:rgba(255,107,91,0.14);}
+  .quiz-option:disabled{cursor:default; opacity:.75;}
+  .quiz-feedback{margin-top:16px; font-size:14px; color:var(--ink-muted); min-height:20px;}
+  .quiz-feedback b{color:var(--ink);}
+  .quiz-footer{display:flex; justify-content:flex-end; margin-top:20px;}
+  .quiz-result{text-align:center;}
+  .quiz-result .score{font-family:var(--serif); font-size:56px; color:var(--accent-cyan);}
+  .quiz-result p{color:var(--ink-muted); margin:8px 0 24px;}
+
+  footer{padding:50px 0 70px; text-align:center; color:var(--ink-muted); font-size:13px; border-top:1px solid rgba(95,212,232,0.1);}
+  footer .foot-brand{font-family:var(--serif); color:var(--ink); font-size:16px; margin-bottom:6px;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div id="grid-bg"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">🦷</span> 치아 도감
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">홈</a></li>
+      <li><a href="#types">치아의 종류</a></li>
+      <li><a href="#structure">치아 속 구조</a></li>
+      <li><a href="#quiz">퀴즈</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">FIG. 00 · SPECIMEN ATLAS</div>
+      <h1>내 입 속에 사는<br><em>28개의 표본</em>을 돌려보자</h1>
+      <p>마우스나 손가락으로 직접 돌려보며 치아의 생김새와 속 구조를 관찰하는 3D 구강 해부학 도감이에요. 겉모습부터 신경이 지나는 단면까지, 진짜 표본을 살펴보듯 학습해보세요.</p>
+      <div class="cta-row">
+        <a href="#types" class="btn btn-primary">표본 관찰 시작 →</a>
+        <a href="#quiz" class="btn btn-ghost">퀴즈로 바로가기</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <span class="corner-tag tl">SPECIMEN / MOLAR</span>
+      <span class="corner-tag br">🖱️ DRAG TO ROTATE</span>
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+</header>
+
+<section id="types">
+  <div class="wrap">
+    <div class="eyebrow">FIG. 01</div>
+    <h2 class="section-title reveal">치아의 종류</h2>
+    <p class="section-sub reveal">우리 입 속에는 생김새와 역할이 다른 네 가지 치아가 있어요. 각 표본을 돌려보면서 모양의 차이를 비교해보세요.</p>
+
+    <div class="type-grid" id="type-grid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="wrap">
+    <div class="eyebrow">FIG. 02</div>
+    <h2 class="section-title reveal">치아 속 구조</h2>
+    <p class="section-sub reveal">치아를 반으로 잘라 낸 단면 표본이에요. 표본을 돌려보고, 궁금한 부위나 오른쪽 목록을 눌러 어떤 조직인지 확인해보세요.</p>
+
+    <div class="structure-grid">
+      <div class="specimen-card structure-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="viewer-canvas-wrap">
+          <canvas id="cross-canvas"></canvas>
+          <div class="drag-hint">🖱️ 드래그로 회전 · 부위를 탭해보세요</div>
+        </div>
+        <div class="toggle-row">
+          <button class="chip active" data-view="whole">전체 보기</button>
+          <button class="chip" data-view="explode">분리해서 보기</button>
+          <button class="chip" id="reset-rotation" type="button">회전 초기화</button>
+        </div>
+      </div>
+
+      <div class="legend-panel reveal">
+        <h3>조직 구성표</h3>
+        <ul class="legend-list" id="legend-list"></ul>
+        <div class="info-panel" id="info-panel">
+          <p class="ip-placeholder">표본이나 왼쪽 목록에서 부위를 선택하면<br>자세한 설명이 여기에 나타나요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="eyebrow">FIG. 03</div>
+    <h2 class="section-title reveal" style="text-align:center;">얼마나 기억했을까요?</h2>
+    <p class="section-sub reveal" style="margin:0 auto; text-align:center;">지금까지 살펴본 내용으로 짧은 퀴즈를 풀어보세요.</p>
+
+    <div class="quiz-card reveal" id="quiz-card"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">🦷 치아 도감</div>
+  구강 해부학을 눈으로 관찰하고 손으로 돌려보는 학습 자료 · 교육용으로 제작되었습니다
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ========================================================
+     GEOMETRY HELPERS
+     ======================================================== */
+  function v2arr(pts){ return pts.map(function(p){ return new THREE.Vector2(p[0], p[1]); }); }
+
+  function mirroredLoop(pts){
+    var vec = v2arr(pts);
+    var out = vec.slice();
+    for(var i = vec.length - 2; i >= 1; i--){
+      out.push(new THREE.Vector2(-vec[i].x, vec[i].y));
+    }
+    return out;
+  }
+
+  function latheMesh(pts, color, segments){
+    var geo = new THREE.LatheGeometry(v2arr(pts), segments || 30);
+    geo.computeVertexNormals();
+    var mat = new THREE.MeshPhongMaterial({ color: color, shininess: 35, specular: 0x223344, side: THREE.DoubleSide });
+    return new THREE.Mesh(geo, mat);
+  }
+
+  function solidShapeMesh(pts, color, z, depth){
+    var shape = new THREE.Shape(mirroredLoop(pts));
+    var geo = new THREE.ExtrudeGeometry(shape, { depth: depth || 0.14, bevelEnabled: false, curveSegments: 16 });
+    var mat = new THREE.MeshPhongMaterial({ color: color, shininess: 20, side: THREE.DoubleSide, transparent: true, opacity: 1 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.z = z;
+    return mesh;
+  }
+
+  function ringShapeMesh(outerPts, innerPts, color, z, depth){
+    var shape = new THREE.Shape(mirroredLoop(outerPts));
+    shape.holes.push(new THREE.Path(mirroredLoop(innerPts)));
+    var geo = new THREE.ExtrudeGeometry(shape, { depth: depth || 0.14, bevelEnabled: false, curveSegments: 16 });
+    var mat = new THREE.MeshPhongMaterial({ color: color, shininess: 20, side: THREE.DoubleSide, transparent: true, opacity: 1 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.z = z;
+    return mesh;
+  }
+
+  function offsetPts(pts, dx){
+    return pts.map(function(p){ return [ p[0] === 0 ? 0 : p[0] + dx, p[1] ]; });
+  }
+
+  /* ========================================================
+     VIEWER CLASS  (shared by hero / type cards / cross-section)
+     ======================================================== */
+  function Viewer(canvas, opts){
+    opts = opts || {};
+    this.canvas = canvas;
+    this.autoRotate = opts.autoRotate !== false;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+    this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    this.pivot = new THREE.Group();
+    this.content = new THREE.Group();
+    this.pivot.add(this.content);
+    this.scene.add(this.pivot);
+
+    var amb = new THREE.AmbientLight(0x8fa8c8, 0.65);
+    var key = new THREE.DirectionalLight(0xffffff, 0.9);
+    key.position.set(4, 6, 8);
+    var fill = new THREE.DirectionalLight(0x5fd4e8, 0.35);
+    fill.position.set(-5, -2, -4);
+    this.scene.add(amb, key, fill);
+
+    this.isDragging = false;
+    this.lastX = 0; this.lastY = 0;
+    this.lastInteract = 0;
+    this.baseDist = 6;
+
+    this._bindEvents();
+    this._resize();
+    window.addEventListener('resize', this._resize.bind(this));
+  }
+
+  Viewer.prototype._bindEvents = function(){
+    var self = this;
+    var moved = 0;
+    self.canvas.addEventListener('pointerdown', function(e){
+      self.isDragging = true; moved = 0;
+      self.lastX = e.clientX; self.lastY = e.clientY;
+      self.canvas.setPointerCapture(e.pointerId);
+    });
+    self.canvas.addEventListener('pointermove', function(e){
+      if(!self.isDragging) return;
+      var dx = e.clientX - self.lastX, dy = e.clientY - self.lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      self.pivot.rotation.y += dx * 0.008;
+      self.pivot.rotation.x += dy * 0.008;
+      self.pivot.rotation.x = Math.max(-1.1, Math.min(1.1, self.pivot.rotation.x));
+      self.lastX = e.clientX; self.lastY = e.clientY;
+      self.lastInteract = Date.now();
+    });
+    function endDrag(e){
+      if(!self.isDragging) return;
+      self.isDragging = false;
+      self.lastInteract = Date.now();
+      if(moved < 6 && self.onTap){ self.onTap(e); }
+    }
+    self.canvas.addEventListener('pointerup', endDrag);
+    self.canvas.addEventListener('pointerleave', function(){ self.isDragging = false; });
+    self.canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      self.baseDist = Math.max(2.2, Math.min(14, self.baseDist + e.deltaY * 0.0035));
+      self._placeCamera();
+    }, { passive: false });
+  };
+
+  Viewer.prototype._resize = function(){
+    var w = this.canvas.clientWidth || 300;
+    var h = this.canvas.clientHeight || 300;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  };
+
+  Viewer.prototype.frame = function(){
+    var box = new THREE.Box3().setFromObject(this.content);
+    var center = new THREE.Vector3(); box.getCenter(center);
+    var size = new THREE.Vector3(); box.getSize(size);
+    this.content.position.sub(center);
+    var radius = Math.max(size.x, size.y, size.z) * 0.62;
+    this.baseDist = radius / Math.tan((this.camera.fov * Math.PI / 180) / 2) * 1.28;
+    this._placeCamera();
+  };
+
+  Viewer.prototype._placeCamera = function(){
+    this.camera.position.set(0, 0, this.baseDist);
+    this.camera.lookAt(0, 0, 0);
+  };
+
+  Viewer.prototype.start = function(){
+    var self = this;
+    function loop(){
+      requestAnimationFrame(loop);
+      if(self.autoRotate && !REDUCE_MOTION && !self.isDragging && Date.now() - self.lastInteract > 1400){
+        self.pivot.rotation.y += 0.0032;
+      }
+      self.renderer.render(self.scene, self.camera);
+    }
+    loop();
+  };
+
+  /* ========================================================
+     TOOTH TYPE PROFILES
+     ======================================================== */
+  var IVORY = 0xf3ead9;
+  var IVORY_ROOT = 0xe9dcc0;
+
+  var TYPES = [
+    {
+      key: 'incisor', index: '01', name: '절치 (앞니)', nameEn: 'Incisor',
+      role: '입 앞쪽 정중앙에 있는 얇고 편평한 치아예요. 날카로운 날처럼 생겨서 음식을 앞니로 \u2018자르는\u2019 역할을 해요.',
+      count: '8개', root: '1개', shape: '끌 모양',
+      build: function(){
+        var g = new THREE.Group();
+        var crown = latheMesh([
+          [0,-3.4],[0.12,-2.7],[0.22,-1.6],[0.25,-0.7],[0.2,-0.15],
+          [0.32,0.15],[0.5,0.6],[0.58,1.05],[0.52,1.5],[0.4,1.75],[0,1.85]
+        ], IVORY, 28);
+        crown.scale.set(1, 1, 0.42);
+        g.add(crown);
+        return g;
+      }
+    },
+    {
+      key: 'canine', index: '02', name: '견치 (송곳니)', nameEn: 'Canine',
+      role: '입 양쪽 모서리에 있는 뾰족한 치아예요. 치아 중 가장 긴 치근을 가지고 있어 음식을 \u2018찢는\u2019 역할을 해요.',
+      count: '4개', root: '1개 (가장 긺)', shape: '뾰족한 원뿔',
+      build: function(){
+        var g = new THREE.Group();
+        var crown = latheMesh([
+          [0,-4.0],[0.14,-3.2],[0.26,-1.9],[0.3,-0.9],[0.22,-0.15],
+          [0.4,0.25],[0.58,0.75],[0.62,1.25],[0.48,1.75],[0.24,2.2],[0,2.55]
+        ], IVORY, 28);
+        g.add(crown);
+        return g;
+      }
+    },
+    {
+      key: 'premolar', index: '03', name: '소구치 (작은어금니)', nameEn: 'Premolar',
+      role: '견치 뒤쪽에 있으며 교두(뾰족한 돌기) 2개를 가져요. 음식을 \u2018으깨고 부수는\u2019 역할을 해요. 영구치에만 있어요.',
+      count: '8개', root: '1~2개', shape: '2개의 교두',
+      build: function(){
+        var g = new THREE.Group();
+        var crown = latheMesh([
+          [0,-3.0],[0.15,-2.4],[0.3,-1.3],[0.35,-0.6],[0.27,-0.15],
+          [0.5,0.2],[0.72,0.65],[0.78,1.05],[0.6,1.3],[0,1.4]
+        ], IVORY, 28);
+        g.add(crown);
+        [-0.36, 0.36].forEach(function(x){
+          var cusp = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 12), new THREE.MeshPhongMaterial({ color: IVORY, shininess: 35 }));
+          cusp.position.set(x, 1.3, 0);
+          g.add(cusp);
+        });
+        return g;
+      }
+    },
+    {
+      key: 'molar', index: '04', name: '대구치 (큰어금니)', nameEn: 'Molar',
+      role: '가장 안쪽에 있는 크고 튼튼한 치아예요. 교두 4~5개와 튼튼한 치근 여러 개로 음식을 최종적으로 \u2018갈아 으깨요\u2019.',
+      count: '8~12개', root: '2~3개', shape: '4~5개의 교두',
+      build: function(){
+        var g = new THREE.Group();
+        var crown = latheMesh([
+          [0.52,-0.15],[0.52,0.1],[0.85,0.5],[0.95,0.95],[0.88,1.3],[0.55,1.5],[0,1.55]
+        ], IVORY, 28);
+        crown.scale.set(1, 1, 0.92);
+        g.add(crown);
+        [[-0.42,-0.36],[0.42,-0.36],[-0.4,0.38],[0.4,0.38]].forEach(function(p){
+          var cusp = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), new THREE.MeshPhongMaterial({ color: IVORY, shininess: 35 }));
+          cusp.position.set(p[0], 1.38, p[1] * 0.92);
+          g.add(cusp);
+        });
+        var rootPts = [[0,-2.5],[0.13,-1.9],[0.22,-1.0],[0.28,-0.15]];
+        [-0.36, 0.36].forEach(function(x){
+          var root = latheMesh(rootPts, IVORY_ROOT, 20);
+          root.position.set(x, 0, 0);
+          root.rotation.z = x > 0 ? -0.14 : 0.14;
+          g.add(root);
+        });
+        return g;
+      }
+    }
+  ];
+
+  /* ========================================================
+     CROSS-SECTION DIAGRAM PROFILES
+     ======================================================== */
+  var outerRootPts   = [[0,-4.0],[0.3,-3.4],[0.5,-2.2],[0.55,-1.0],[0.45,-0.3],[0.55,0]];
+  var dentinRootPts  = [[0,-3.6],[0.22,-3.1],[0.38,-2.0],[0.42,-1.0],[0.35,-0.3],[0.42,0]];
+  var outerCrownPts  = [[0.55,0],[0.65,0.2],[1.0,1.0],[1.15,1.8],[0.9,2.5],[0.5,2.9],[0,3.1]];
+  var dentinCrownPts = [[0.42,0],[0.5,0.2],[0.75,1.0],[0.87,1.8],[0.68,2.4],[0.38,2.7],[0,2.85]];
+  var dentinFullPts  = dentinRootPts.concat(dentinCrownPts.slice(1));
+  var pulpPts         = [[0,-3.2],[0.06,-2.5],[0.08,-1.0],[0.08,-0.2],[0.15,0.3],[0.3,0.9],[0.25,1.4],[0.1,1.8],[0,2.0]];
+  var gumPts           = [[0,-0.9],[0.55,-0.85],[0.85,-0.5],[0.9,0.0],[0.8,0.4],[0.5,0.65],[0,0.7]];
+  var bonePts           = [[0,-4.35],[1.3,-4.35],[1.3,-0.2],[0.95,0.08],[0,0.14]];
+  var ligOuterPts       = offsetPts(outerRootPts, 0.075);
+
+  var LAYERS = [
+    { key: 'enamel', name: '법랑질 (에나멜)', nameEn: 'Enamel', color: 0xf5fafc,
+      desc: '치아 겉면(치관)을 감싸는, 우리 몸에서 가장 단단한 조직이에요. 세균과 마모로부터 치아 속을 보호해요.' },
+    { key: 'dentin', name: '상아질', nameEn: 'Dentin', color: 0xe8c99a,
+      desc: '법랑질 안쪽에 있는 노란빛 조직으로, 치아 부피의 대부분을 차지해요. 법랑질보다는 약간 무르지만 씹을 때의 충격을 잘 흡수해요.' },
+    { key: 'pulp', name: '치수 (치아 속 신경)', nameEn: 'Pulp', color: 0xe15a50,
+      desc: '치아 한가운데 자리한 부드러운 조직으로 신경과 혈관이 지나가요. 치아에 영양을 주고, 충치가 생기면 통증을 느끼게 해줘요.' },
+    { key: 'cementum', name: '백악질', nameEn: 'Cementum', color: 0xc99a4a,
+      desc: '치근(뿌리) 표면을 덮는 얇은 조직이에요. 치아를 잇몸뼈에 단단히 고정하는 실 역할을 해요.' },
+    { key: 'ligament', name: '치주인대', nameEn: 'Periodontal Ligament', color: 0xa5645f,
+      desc: '백악질과 치조골 사이를 잇는 얇은 섬유 조직이에요. 씹을 때 생기는 충격을 스프링처럼 흡수해줘요.' },
+    { key: 'bone', name: '치조골', nameEn: 'Alveolar Bone', color: 0xc9b896,
+      desc: '치아 뿌리가 박혀 있는 턱뼈 부분이에요. 치아가 흔들리지 않도록 단단히 붙잡아줘요.' },
+    { key: 'gingiva', name: '치은 (잇몸)', nameEn: 'Gingiva', color: 0xe39aa6,
+      desc: '치아 목 부분을 감싸 보호하는 분홍빛 연조직이에요. 세균이 치아 뿌리 쪽으로 들어오지 못하게 막아줘요.' }
+  ];
+
+  function buildCrossSection(group, parts){
+    parts.bone      = solidShapeMesh(bonePts, 0xc9b896, -0.16, 0.16);
+    parts.ligament  = ringShapeMesh(ligOuterPts, outerRootPts, 0xa5645f, -0.10, 0.11);
+    parts.gingiva   = solidShapeMesh(gumPts, 0xe39aa6, -0.06, 0.13);
+    parts.pulp      = solidShapeMesh(pulpPts, 0xe15a50, -0.02, 0.11);
+    parts.dentin    = ringShapeMesh(dentinFullPts, pulpPts, 0xe8c99a, 0, 0.14);
+    parts.cementum  = ringShapeMesh(outerRootPts, dentinRootPts, 0xc99a4a, 0.02, 0.15);
+    parts.enamel    = ringShapeMesh(outerCrownPts, dentinCrownPts, 0xf5fafc, 0.02, 0.15);
+    Object.keys(parts).forEach(function(k){
+      parts[k].userData.key = k;
+      parts[k].userData.baseColor = parts[k].material.color.getHex();
+      parts[k].userData.baseZ = parts[k].position.z;
+      group.add(parts[k]);
+    });
+  }
+
+  /* ========================================================
+     BUILD: HERO VIEWER (decorative molar)
+     ======================================================== */
+  var heroCanvas = document.getElementById('hero-canvas');
+  var heroViewer = new Viewer(heroCanvas, { autoRotate: true });
+  var heroMolar = TYPES[3].build();
+  heroViewer.content.add(heroMolar);
+  heroViewer.pivot.rotation.x = -0.15;
+  heroViewer.frame();
+  heroViewer.start();
+
+  /* ========================================================
+     BUILD: TYPE CARDS
+     ======================================================== */
+  var typeGrid = document.getElementById('type-grid');
+  TYPES.forEach(function(t){
+    var card = document.createElement('div');
+    card.className = 'specimen-card type-card reveal';
+    card.innerHTML =
+      '<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>' +
+      '<div class="viewer-canvas-wrap"><canvas aria-label="' + t.name + ' 3D 모델"></canvas></div>' +
+      '<div class="type-meta">' +
+        '<div class="type-index">FIG. 01-' + t.index + '</div>' +
+        '<div class="type-name">' + t.name + '</div>' +
+        '<div class="type-name-en">' + t.nameEn + '</div>' +
+        '<p class="type-role">' + t.role + '</p>' +
+        '<div class="stat-row">' +
+          '<div>개수<b>' + t.count + '</b></div>' +
+          '<div>치근<b>' + t.root + '</b></div>' +
+          '<div>특징<b>' + t.shape + '</b></div>' +
+        '</div>' +
+      '</div>';
+    typeGrid.appendChild(card);
+    var canvas = card.querySelector('canvas');
+    var v = new Viewer(canvas, { autoRotate: true });
+    v.content.add(t.build());
+    v.pivot.rotation.x = -0.12;
+    v.pivot.rotation.y = 0.5;
+    v.frame();
+    v.start();
+  });
+
+  /* ========================================================
+     BUILD: CROSS-SECTION VIEWER
+     ======================================================== */
+  var crossCanvas = document.getElementById('cross-canvas');
+  var crossViewer = new Viewer(crossCanvas, { autoRotate: false });
+  var crossParts = {};
+  buildCrossSection(crossViewer.content, crossParts);
+  crossViewer.pivot.rotation.y = 0.45;
+  crossViewer.pivot.rotation.x = -0.05;
+  crossViewer.frame();
+  crossViewer.baseDist *= 1.08;
+  crossViewer._placeCamera();
+  crossViewer.start();
+
+  var defaultRotation = { x: crossViewer.pivot.rotation.x, y: crossViewer.pivot.rotation.y };
+
+  /* ---- legend list ---- */
+  var legendList = document.getElementById('legend-list');
+  var infoPanel = document.getElementById('info-panel');
+  var legendItems = {};
+  LAYERS.forEach(function(layer){
+    var li = document.createElement('li');
+    var btn = document.createElement('button');
+    btn.className = 'legend-item';
+    btn.type = 'button';
+    btn.innerHTML =
+      '<span class="legend-swatch" style="background:#' + layer.color.toString(16).padStart(6,'0') + '"></span>' +
+      '<span>' + layer.name + '</span>' +
+      '<small>' + layer.nameEn + '</small>';
+    btn.addEventListener('click', function(){ selectPart(layer.key); });
+    li.appendChild(btn);
+    legendList.appendChild(li);
+    legendItems[layer.key] = btn;
+  });
+
+  function selectPart(key){
+    var layer = LAYERS.filter(function(l){ return l.key === key; })[0];
+    if(!layer) return;
+
+    Object.keys(crossParts).forEach(function(k){
+      var mesh = crossParts[k];
+      if(k === key){
+        mesh.material.opacity = 1;
+        mesh.material.emissive = new THREE.Color(0x223344);
+        mesh.scale.set(1.05, 1.05, 1.4);
+      } else {
+        mesh.material.opacity = 0.32;
+        mesh.material.emissive = new THREE.Color(0x000000);
+        mesh.scale.set(1, 1, 1);
+      }
+    });
+
+    Object.keys(legendItems).forEach(function(k){
+      legendItems[k].classList.toggle('active', k === key);
+    });
+
+    infoPanel.innerHTML =
+      '<div class="ip-title">' + layer.name + '</div>' +
+      '<span class="ip-title-en">' + layer.nameEn + '</span>' +
+      '<p>' + layer.desc + '</p>';
+  }
+
+  crossViewer.onTap = function(e){
+    var rect = crossCanvas.getBoundingClientRect();
+    var mouse = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    var raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(mouse, crossViewer.camera);
+    var meshes = Object.keys(crossParts).map(function(k){ return crossParts[k]; });
+    var hits = raycaster.intersectObjects(meshes);
+    if(hits.length){ selectPart(hits[0].object.userData.key); }
+  };
+
+  /* ---- whole / exploded toggle ---- */
+  var toggleChips = document.querySelectorAll('.toggle-row .chip[data-view]');
+  toggleChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      toggleChips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var explode = chip.dataset.view === 'explode';
+      var spread = explode ? 6 : 1;
+      Object.keys(crossParts).forEach(function(k){
+        var mesh = crossParts[k];
+        var target = mesh.userData.baseZ * spread;
+        mesh.position.z = target;
+      });
+    });
+  });
+
+  document.getElementById('reset-rotation').addEventListener('click', function(){
+    crossViewer.pivot.rotation.x = defaultRotation.x;
+    crossViewer.pivot.rotation.y = defaultRotation.y;
+    crossViewer.lastInteract = Date.now();
+  });
+
+  /* ========================================================
+     QUIZ
+     ======================================================== */
+  var QUESTIONS = [
+    {
+      q: '치아 한가운데에서 신경과 혈관이 지나가는 부드러운 조직은 무엇일까요?',
+      options: ['법랑질', '치수', '백악질', '치조골'],
+      answer: 1,
+      explain: '치수는 치아 속 신경과 혈관이 지나는 조직으로, 충치가 깊어지면 통증을 느끼게 해주는 경보기 역할을 해요.'
+    },
+    {
+      q: '우리 몸에서 가장 단단한 조직으로, 치아의 겉면(치관)을 덮고 있는 것은?',
+      options: ['상아질', '치은', '법랑질', '치주인대'],
+      answer: 2,
+      explain: '법랑질(에나멜)은 인체에서 가장 단단한 조직으로, 세균과 마모로부터 치아 속을 보호해요.'
+    },
+    {
+      q: '음식을 앞니로 \u2018자르는\u2019 역할을 하는 치아는?',
+      options: ['견치', '절치', '소구치', '대구치'],
+      answer: 1,
+      explain: '절치(앞니)는 얇고 편평한 날 모양으로 음식을 자르는 데 알맞아요.'
+    },
+    {
+      q: '치아 중 가장 긴 치근을 가지고 있으며, 음식을 찢는 역할을 하는 치아는?',
+      options: ['소구치', '대구치', '절치', '견치'],
+      answer: 3,
+      explain: '견치(송곳니)는 치아 중 가장 긴 치근을 가지고 있어 음식을 찢는 힘을 잘 견뎌요.'
+    },
+    {
+      q: '치근(뿌리) 표면을 덮어 치아를 잇몸뼈에 고정하는 역할을 하는 조직은?',
+      options: ['백악질', '법랑질', '치수', '치은'],
+      answer: 0,
+      explain: '백악질은 치근 표면을 덮으며, 치주인대를 통해 치아를 치조골에 단단히 고정하는 데 중요한 역할을 해요.'
+    },
+    {
+      q: '씹을 때 생기는 충격을 스프링처럼 흡수해주는, 백악질과 치조골 사이의 조직은?',
+      options: ['치은', '치주인대', '상아질', '법랑질'],
+      answer: 1,
+      explain: '치주인대는 얇은 섬유 조직으로, 씹는 힘의 충격을 흡수해 치아와 뼈를 보호해요.'
+    },
+    {
+      q: '교두(뾰족한 돌기) 4~5개와 튼튼한 치근 여러 개로 음식을 최종적으로 갈아 으깨는 치아는?',
+      options: ['절치', '견치', '소구치', '대구치'],
+      answer: 3,
+      explain: '대구치(어금니)는 가장 크고 튼튼한 치아로, 음식을 잘게 갈아 으깨는 마무리 역할을 해요.'
+    }
+  ];
+
+  var quizCard = document.getElementById('quiz-card');
+  var quizState = { i: 0, score: 0, answered: false };
+
+  function renderQuestion(){
+    var total = QUESTIONS.length;
+    var q = QUESTIONS[quizState.i];
+    quizState.answered = false;
+    quizCard.innerHTML =
+      '<div class="quiz-progress"><span>문제 ' + (quizState.i + 1) + ' / ' + total + '</span><span>점수 ' + quizState.score + '</span></div>' +
+      '<div class="quiz-bar"><div class="quiz-bar-fill" style="width:' + (quizState.i / total * 100) + '%"></div></div>' +
+      '<div class="quiz-question">' + q.q + '</div>' +
+      '<div class="quiz-options" id="quiz-options"></div>' +
+      '<div class="quiz-feedback" id="quiz-feedback"></div>' +
+      '<div class="quiz-footer"><button class="btn btn-primary" id="quiz-next" style="display:none;">' + (quizState.i === total - 1 ? '결과 보기' : '다음 문제 →') + '</button></div>';
+
+    var optWrap = document.getElementById('quiz-options');
+    q.options.forEach(function(opt, idx){
+      var btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.type = 'button';
+      btn.textContent = opt;
+      btn.addEventListener('click', function(){ answerQuestion(idx); });
+      optWrap.appendChild(btn);
+    });
+
+    document.getElementById('quiz-next').addEventListener('click', function(){
+      quizState.i++;
+      if(quizState.i >= total){ renderResult(); } else { renderQuestion(); }
+    });
+  }
+
+  function answerQuestion(idx){
+    if(quizState.answered) return;
+    quizState.answered = true;
+    var q = QUESTIONS[quizState.i];
+    var correct = idx === q.answer;
+    if(correct) quizState.score++;
+
+    var opts = document.querySelectorAll('#quiz-options .quiz-option');
+    opts.forEach(function(btn, i){
+      btn.disabled = true;
+      if(i === q.answer) btn.classList.add('correct');
+      else if(i === idx) btn.classList.add('wrong');
+    });
+
+    var fb = document.getElementById('quiz-feedback');
+    fb.innerHTML = (correct ? '<b>정답이에요! 🎉</b> ' : '<b>아쉬워요.</b> ') + q.explain;
+
+    document.getElementById('quiz-next').style.display = 'inline-flex';
+  }
+
+  function renderResult(){
+    var total = QUESTIONS.length;
+    var pct = Math.round(quizState.score / total * 100);
+    var msg = pct >= 85 ? '치아 박사네요! 🦷✨' : pct >= 50 ? '꽤 잘 알고 있어요! 조금만 더 살펴볼까요?' : '표본을 다시 살펴보면 금방 익힐 수 있어요!';
+    quizCard.innerHTML =
+      '<div class="quiz-result">' +
+        '<div class="eyebrow" style="justify-content:center;">RESULT</div>' +
+        '<div class="score">' + quizState.score + ' / ' + total + '</div>' +
+        '<p>' + msg + '</p>' +
+        '<button class="btn btn-primary" id="quiz-restart">다시 풀기</button>' +
+      '</div>';
+    document.getElementById('quiz-restart').addEventListener('click', function(){
+      quizState = { i: 0, score: 0, answered: false };
+      renderQuestion();
+    });
+  }
+
+  renderQuestion();
+
+  /* ========================================================
+     SCROLL REVEAL
+     ======================================================== */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+})();
+</script>
+</body>
+</html>
