@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#682334">
+  <title>High-Aesthetic Provisional Crowns using Tool-Changing Systems and Gradient Blending Algorithms for Full-Spectrum Shade Matching</title>
+  <style>
+:root{--burgundy:#682334;--burgundy2:#7d2c41;--burgundy-light:#f4e9ec;--ink:#282628;--muted:#6c6869;--line:#c9c5c5;--paper:#eeeded;--panel:#fff;--soft:#f5f3f3;--gray:#dedbdc;--gray-dark:#514d4e;--ok:#435c52;--warn:#f5eee7;--shadow:0 5px 18px rgba(34,24,27,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Times New Roman",Times,serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9e6675;outline-offset:2px}
+header{background:var(--burgundy);color:#fff;padding:12px max(20px,calc((100vw - 1460px)/2));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;border-bottom:4px solid #4b1927;position:relative}.brand{display:flex;align-items:center;gap:8px;min-width:220px}.brand-art{width:92px;height:92px;object-fit:contain;flex:0 0 auto}.brand-byline b{display:block;font-size:26px;letter-spacing:.045em}.brand-byline small{display:block;color:#ead9dd;font-size:11px;white-space:nowrap}.header-title{position:relative;overflow:hidden;min-width:0;padding:8px 15px;border-left:1px solid #97616f}.title-mosaic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.32;pointer-events:none}.header-title-text{position:relative;z-index:1}.header-kicker{font-size:10px;letter-spacing:.15em;font-weight:bold;color:#ead9dd;text-transform:uppercase;margin-bottom:4px}.program-title{font-size:clamp(17px,1.65vw,24px);line-height:1.12;font-weight:normal;margin:0;color:#fff;max-width:950px}.local{border:1px solid #b68a95;padding:6px 10px;color:#f1e5e8;font-size:11px;white-space:nowrap}
+main{max-width:1460px;margin:0 auto;padding:28px 22px 48px}.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,340px);gap:30px;align-items:end;margin-bottom:22px}.kicker{font-size:12px;letter-spacing:.12em;font-weight:bold;color:var(--burgundy);text-transform:uppercase}.intro h2{font-size:clamp(27px,3vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:normal;margin:8px 0 11px;max-width:1000px}.intro p{margin:0;color:#555153;max-width:850px}.warning{background:#fff;border:1px solid #b9adaf;border-left:4px solid var(--burgundy);padding:12px 14px;color:#514c4d;font-size:13px}.warning strong{display:block;color:var(--burgundy);margin-bottom:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:16px;align-items:start}.card{background:var(--panel);border:1px solid #bdb9ba;box-shadow:var(--shadow);overflow:hidden}.cardhead{padding:13px 17px;background:#e5e2e3;border-bottom:1px solid #c9c4c6;display:flex;align-items:center;justify-content:space-between;gap:12px}.cardhead h2{font-size:18px;font-weight:bold;margin:0;color:#302c2d}.badge{font-size:11px;font-weight:bold;color:var(--burgundy);background:#fff;border:1px solid #c9b8bd;padding:4px 8px;white-space:nowrap}.body{padding:16px 17px}.drop{border:1px dashed #9d9295;background:#f8f7f7;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}.drop strong{display:block;font-size:15px}.drop small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.selectbtn,.secondary,.primary{border:1px solid var(--burgundy);padding:8px 12px;font-weight:bold}.selectbtn,.primary{background:var(--burgundy);color:#fff}.secondary{background:#fff;color:var(--burgundy)}.selectbtn:hover,.primary:hover{background:#4f1928}.secondary:hover{background:var(--burgundy-light)}#stlFile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.canvasbox{position:relative;background:radial-gradient(ellipse at 50% 45%,#676162,#343032 72%);overflow:hidden;min-height:490px}.canvasbox canvas{display:block;width:100%;height:490px;touch-action:none;cursor:grab}.canvasbox canvas:active{cursor:grabbing}.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#e5e0e1;pointer-events:none}.empty b{display:block;color:#fff;font-size:18px;margin-bottom:4px}.empty span{font-size:13px}.viewtip{position:absolute;left:11px;top:11px;padding:5px 8px;background:#272324d9;color:#eee;font-size:12px;pointer-events:none}.viewlegend{position:absolute;left:11px;bottom:11px;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#272324e8;color:#fff;font-size:11px;pointer-events:none}.viewlegend b{margin-left:7px;color:#e5dadd;font-weight:normal}.viewer-key{width:14px;height:11px;background:var(--key);border:1px solid #fff8;margin-left:3px}.modelbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px}.modelbar span{font-size:12px;color:var(--muted)}.modelbar strong{color:#393536}.stats{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#f1efef;border:1px solid #e2dedf;padding:7px 9px;min-width:110px}.stat small{display:block;color:#746f70;font-size:11px}.stat b{display:block;font-size:13px;margin-top:1px}.message{margin:0 0 11px;padding:8px 10px;font-size:13px;background:#eff3f0;color:#354e43;border-left:3px solid #647f72}.message.error{background:#fbefed;color:#823b32}.message:empty{display:none}
+.controls{display:grid;gap:13px}.sectionlabel{font-weight:bold;font-size:14px;margin-bottom:6px}.shade-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{display:block;font-size:12px;color:#555052;font-weight:bold;margin-bottom:4px}.field select,.field input[type=text],.lab-field input{width:100%;border:1px solid #bfbabb;background:#fff;padding:8px;color:var(--ink)}.field select{padding-right:25px}.fineprint{font-size:12px;line-height:1.4;color:#6c6769;margin:0}.target-lab{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}.lab-field label{display:block;font-size:11px;color:#686264;margin-bottom:3px}.lab-field input{padding:6px 7px;font-size:13px;font-variant-numeric:tabular-nums}.data-note{margin-top:8px;padding:8px 9px;background:#f5f2f3;border:1px solid #e3dcde;font-size:11px;color:#625c5e}.data-note a{color:var(--burgundy);font-weight:bold}
+.filaments{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filament{border:1px solid #c7c2c3;padding:10px;background:#fcfbfb}.filament-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.filament-top b{font-size:14px}.tool{font-size:11px;color:#fff;background:var(--gray-dark);padding:3px 7px}.filament input[type=text]{width:100%;padding:6px 7px;border:1px solid #d0cbcc;font-size:13px;margin-bottom:7px}.colorline{display:flex;align-items:center;gap:8px}.colorline input[type=color]{width:36px;height:28px;padding:1px;border:1px solid #aaa;background:#fff}.hex{font-size:12px;color:#565153;font-variant-numeric:tabular-nums}.lab-inline{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}.lab-inline label{font-size:10px;color:#777173}.lab-inline input{display:block;width:100%;border:1px solid #d2cdce;padding:4px 5px;margin-top:2px;font-size:12px}.sliderbox{border:1px solid #cbc6c7;padding:10px 11px;background:#fff}.sliderhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.sliderhead label{font-size:14px;font-weight:bold}.sliderhead output{font-size:13px;color:var(--burgundy);font-weight:bold;font-variant-numeric:tabular-nums}.ratio-detail{font-size:11px;color:#746d6f;margin-top:2px}.sliderbox input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--burgundy)}.mix-summary{padding:11px;background:#f5f2f3;border:1px solid #d5ced0}.mix-summary-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.mix-summary b{font-size:14px}.mix-summary span{font-size:12px;color:#625c5e}.gradient-strip{height:20px;margin-top:8px;border:1px solid #bcb6b8}.ends{display:flex;justify-content:space-between;font-size:11px;color:#686163;margin-top:4px}.compactrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.orientation{display:grid;grid-template-columns:1fr 1fr;gap:6px}.radio{border:1px solid #d0cbcc;padding:7px 8px;display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#514c4d}.radio:has(input:checked){border-color:var(--burgundy);background:var(--burgundy-light)}.radio input{accent-color:var(--burgundy);margin:3px 0 0}.bottomrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bottomrow small{color:#6d6769;font-size:11px}.secondary:disabled{opacity:.5;cursor:not-allowed}.calcbox{border:1px solid #b8aaad;background:#fbf8f9;padding:11px}.calc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.calc-top strong{display:block;color:var(--burgundy);font-size:15px}.calc-ratio{font-size:13px;color:#4e484a;margin-top:3px}.calc-ratio b{color:#262223}.calc-delta{font-size:12px;font-weight:bold;background:#eee9ea;padding:5px 7px;white-space:nowrap}.calc-status{font-size:11px;color:#686163;margin-top:5px}.auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}.auto-row small{color:#6c6668;font-size:11px}.shade-id{font-variant:small-caps;color:var(--burgundy);font-weight:bold}
+.layer-card{margin-top:16px}.layer-card .body{padding:15px 17px}.fdm-preview-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:16px;align-items:start}.fdm-canvasbox,.fdm-canvasbox canvas{height:490px;min-height:490px}.fdm-preview-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:#625d5e;font-size:12px}.fdm-preview-meta b{color:var(--burgundy)}.fdm-table-column{min-width:0}.layer-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#625d5e;font-size:12px;margin-bottom:9px}.layer-legend{display:flex;gap:15px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:#5a5556}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:16px;height:11px;border:1px solid #777}.swatch.light{background:var(--swatch-light,#f2e5c9)}.swatch.dark{background:var(--swatch-dark,#9b7650)}.stack-head,.stack-row{display:grid;grid-template-columns:108px minmax(0,1fr) 105px;gap:8px;align-items:center}.stack-head{font-size:11px;color:#6b6567;padding:0 5px 5px;border-bottom:1px solid #d8d3d4}.stack-scroll{max-height:400px;overflow:auto;background:#f3f1f1;border:1px solid #d5d0d1;padding:4px}.stack-row{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.45);padding:3px 5px;background:transparent;text-align:left;color:#454042;font-size:11px;min-height:24px}.stack-row:hover,.stack-row.active{background:#e9e0e3}.stack-row.active{box-shadow:inset 3px 0 var(--burgundy)}.layer-band{height:17px;display:flex;align-items:center;padding:0 7px;border:1px solid rgba(0,0,0,.16);font-size:10px;font-weight:bold;letter-spacing:.04em}.segment{display:block;height:100%;border:1px solid rgba(0,0,0,.14)}.stack-ratio{text-align:right;font-variant-numeric:tabular-nums;font-size:11px}.layer-select{color:#595355;font-variant-numeric:tabular-nums}.sequence-box{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);align-items:center;gap:15px;margin-top:12px;padding:11px;background:#f7f5f5;border:1px solid #d5d0d1}.sequence-box b{font-size:14px}.sequence-box small{display:block;color:#706a6c;font-size:11px;margin-top:3px}.active-segments{display:block}.active-layer-band{height:32px;display:flex;align-items:center;padding:0 10px;border:1px solid rgba(0,0,0,.2);font-size:12px;font-weight:bold;letter-spacing:.06em}.stack-foot{margin-top:9px}.footer{margin-top:16px;color:#777173;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){header{grid-template-columns:auto minmax(0,1fr)}.header-title{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid #97616f;padding-left:0}.local{justify-self:end}.intro{grid-template-columns:1fr}.warning{max-width:100%}.layout,.fdm-preview-layout{grid-template-columns:1fr}.canvasbox,.canvasbox canvas{height:430px;min-height:430px}.fdm-canvasbox,.fdm-canvasbox canvas{height:430px;min-height:430px}}
+@media(max-width:600px){header{padding:10px 12px;grid-template-columns:auto minmax(0,1fr);gap:6px}.brand{min-width:0}.brand-art{width:64px;height:64px}.brand-byline b{font-size:22px}.brand-byline small{font-size:10px}.header-title{grid-column:1/-1;grid-row:2;padding:8px 0}.program-title{font-size:18px}.local{display:none}main{padding:20px 11px 32px}.intro h2{font-size:28px}.body,.layer-card .body{padding:12px}.cardhead{padding:11px 12px}.canvasbox,.canvasbox canvas{height:340px;min-height:340px}.fdm-canvasbox,.fdm-canvasbox canvas{height:340px;min-height:340px}.drop{align-items:flex-start;flex-direction:column}.selectbtn{width:100%}.shade-row,.filaments{grid-template-columns:1fr}.modelbar{align-items:flex-start;flex-direction:column}.stat{flex:1;min-width:95px}.orientation{grid-template-columns:1fr}.compactrow{grid-template-columns:1fr}.stack-head,.stack-row{grid-template-columns:84px minmax(0,1fr) 76px;gap:5px}.sequence-box{grid-template-columns:1fr}.calc-top{display:block}.calc-delta{display:inline-block;margin-top:6px}}
+
+/* Layer allocation table: separate the discrete per-layer assignment from the continuous target ratio. */
+.stack-head,.stack-row{grid-template-columns:100px minmax(110px,.8fr) minmax(155px,1.2fr)}
+.stack-head span:last-child{text-align:left}
+.stack-mix-cell{display:flex;align-items:center;gap:7px;min-width:0}
+.stack-mix{display:flex;overflow:hidden;flex:1;min-width:30px;height:12px;border:1px solid rgba(0,0,0,.2);background:#fff}
+.stack-mix i{display:block;height:100%;min-width:0}
+.stack-ratio{width:54px;text-align:right;font-variant-numeric:tabular-nums;font-size:10px;white-space:nowrap}
+.layer-band{justify-content:center;white-space:nowrap}
+.active-segments{display:grid;gap:6px}
+.active-assignment{height:29px;display:flex;align-items:center;padding:0 9px;border:1px solid rgba(0,0,0,.2);font-size:11px;font-weight:bold;letter-spacing:.05em}
+.active-mix-track{height:12px;display:flex;overflow:hidden;border:1px solid rgba(0,0,0,.22)}
+.active-mix-track i{display:block;height:100%}
+.fdm-preview-meta button{padding:5px 8px;font-size:11px}
+@media(max-width:600px){.stack-head,.stack-row{grid-template-columns:78px minmax(78px,.8fr) minmax(115px,1.2fr);gap:5px}.stack-ratio{width:43px;font-size:9px}.fdm-preview-meta{align-items:flex-start}.fdm-preview-meta button{margin-left:auto}}
+.timelapse-controls{margin-top:10px;padding:10px 11px;background:#f6f3f4;border:1px solid #d4ccce}
+.timelapse-top,.timelapse-buttons,.timelapse-readouts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timelapse-top{justify-content:space-between}
+.timelapse-buttons .primary,.timelapse-buttons .secondary{padding:6px 9px;font-size:12px}
+.timelapse-buttons label{font-size:12px;font-weight:bold;color:#595355}
+.timelapse-buttons select{border:1px solid #bfbabb;background:#fff;padding:5px 7px;color:#332f30;font-size:12px}
+.timelapse-readouts{font-size:11px;color:#625c5e}
+.timelapse-readouts b{color:var(--burgundy);font-variant-numeric:tabular-nums}
+.timelapse-controls input[type=range]{width:100%;margin:9px 0 3px;accent-color:var(--burgundy)}
+.timelapse-controls small{display:block;color:#6c6668;font-size:11px;line-height:1.35}
+@media(max-width:600px){.timelapse-top{align-items:flex-start;flex-direction:column}.timelapse-buttons{gap:6px}}
+.print-settings{padding:11px;background:#f7f5f5;border:1px solid #d7d1d2}
+.print-settings .sectionlabel{color:var(--burgundy);margin-bottom:8px}
+.slicer-grid,.layer-settings-grid,.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.slicer-grid .field label,.support-grid .field label,.first-layer-field label{display:block;font-size:12px;color:#555052;font-weight:bold;margin-bottom:4px}
+.slicer-grid input,.slicer-grid select,.support-grid select,.support-grid input[type=number],.first-layer-field input,.layer-settings-grid select{width:100%;border:1px solid #bfbabb;background:#fff;padding:7px;color:var(--ink);font-size:13px}
+.layer-settings-grid .field{border:1px solid #cbc6c7;background:#fff;padding:8px 9px}
+.layer-settings-grid .field label{display:block;font-size:12px;color:#555052;font-weight:bold;margin-bottom:4px}
+.slicer-grid input[readonly]{background:#eeebec;color:#625c5e}
+.layer-settings-grid .sliderbox{padding:8px 9px}
+.layer-settings-grid>.sliderbox{grid-column:1/-1}
+.layer-settings-grid .sliderhead label{font-size:12px}
+.layer-settings-grid .sliderhead output{font-size:12px}
+.first-layer-field{border:1px solid #cbc6c7;background:#fff;padding:8px 9px}
+.first-layer-field input{font-variant-numeric:tabular-nums}
+.support-toggle{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid #cbc6c7;background:#fff;font-size:12px;color:#555052}
+.support-toggle input{accent-color:var(--burgundy)}
+.profile-status{margin-top:8px;padding:8px 9px;background:#fff;border-left:3px solid #7d8580;color:#565153;font-size:11px;line-height:1.4}
+.profile-status.warning{border-left-color:#a26a34;background:#fbf5ec}
+@media(max-width:600px){.slicer-grid,.layer-settings-grid,.support-grid{grid-template-columns:1fr}}
+.ar-card .body{display:grid;gap:10px}.ar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ar-actions a{display:inline-flex;align-items:center;text-decoration:none}.ar-status{padding:9px 11px;border-left:3px solid #7d8580;background:#f7f5f5;font-size:12px;line-height:1.45;color:#514b4d}.ar-status.warning{border-left-color:#a26a34;background:#fbf5ec}.ar-qr-result{display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid #c9c2c4;background:#fff}.ar-qr-result[hidden]{display:none}.ar-qr-result canvas{width:180px;height:180px;max-width:100%;image-rendering:pixelated}.ar-qr-result b{display:block;color:var(--burgundy);margin-bottom:5px}.ar-qr-result a{word-break:break-all;color:var(--burgundy);font-size:12px}.ar-qr-result small{display:block;margin-top:7px;color:#6d6668;line-height:1.4}.mobile-ar{position:fixed;inset:0;z-index:10000;background:#211f20;color:#f8f4f4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px;gap:10px}.mobile-ar[hidden]{display:none!important}.mobile-ar-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.mobile-ar-top b{font: bold 17px 'Times New Roman',serif}.mobile-ar-stage{min-height:0;border:1px solid #625b5d;background:radial-gradient(ellipse at 50% 40%,#514c4d,#242223 72%);position:relative;overflow:hidden}.mobile-ar model-viewer{width:100%;height:100%;min-height:320px;--poster-color:transparent;background:transparent}.mobile-ar-bottom{display:grid;gap:7px;font-size:12px;line-height:1.4}.mobile-ar-bottom .secondary{justify-self:start}.mobile-ar button{font-family:'Times New Roman',serif}.mobile-ar .ar-status{background:#302d2e;color:#eee;border-left-color:#bca4a9}.mobile-ar .ar-status.warning{border-left-color:#d39b5d}
+@media(max-width:600px){.ar-qr-result{grid-template-columns:1fr}.ar-qr-result canvas{justify-self:center}.mobile-ar{padding:8px}.mobile-ar-top{align-items:flex-start}}
+.mobile-ar .ar-launch-button{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.ar-qr-result a.secondary{display:inline-flex;margin-top:9px;padding:6px 9px;text-decoration:none}
+
+.ar-inline{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ar-inline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.ar-inline-head h3{margin:0;font-size:19px;color:var(--burgundy)}
+.ar-inline .ar-qr-result{grid-template-columns:174px minmax(0,1fr);padding:10px;gap:14px;background:#f8f6f7}
+.ar-code-box{width:174px;height:174px;display:grid;place-items:center;background:#fff;border:1px solid #ddd7d9;padding:5px}.ar-code-box canvas{width:162px;height:162px}.ar-code-box [hidden],.ar-actions [hidden]{display:none!important}
+.ar-qr-placeholder{display:grid;gap:7px;text-align:center;color:#696065;font-size:14px;line-height:1.35}.ar-qr-placeholder>span:first-child{font-size:43px;line-height:1;color:#a58c95}
+.ar-inline .ar-status{font-size:14px;margin:5px 0 8px;padding:0;border:0;background:transparent}.ar-inline .ar-status.warning{color:#8a352c}.ar-inline .ar-qr-result small{font-size:12px;line-height:1.5}.ar-inline .ar-qr-result b{font-size:16px}.ar-inline .ar-actions{gap:6px}.ar-inline .ar-actions .secondary{font-size:14px;margin:0;padding:5px 7px;color:var(--burgundy)}
+@media(max-width:600px){.ar-inline .ar-qr-result{grid-template-columns:1fr}.ar-code-box{justify-self:center}.ar-inline-head{align-items:flex-start;flex-wrap:wrap}.ar-inline .ar-code-box{width:206px;height:206px}.ar-code-box canvas{width:194px;height:194px}}
+</style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header class="app-header"><div class="brand"><img class="brand-art" src="hapc-chameleon-tooth-v2.png" alt="3D multicolored chameleon curled around an ivory tooth for HAPC"><div class="brand-byline"><b>HAPC</b><small>Created by Sion Hwang</small></div></div><div class="header-title"><img class="title-mosaic" src="hapc-mosaic.png" alt="" aria-hidden="true"><div class="header-title-text"><div class="header-kicker">HAPC · FULL-SPECTRUM SHADE MATCHING</div><h1 class="program-title">High-Aesthetic Provisional Crowns using Tool-Changing Systems and Gradient Blending Algorithms for Full-Spectrum Shade Matching</h1></div></div><div class="local">SHADE PLANNING · PUBLIC WEB EDITION</div></header>
+  <main>
+    <section class="intro"><div><div class="kicker">Dental materials · Shade planning interface</div><h2>Design and inspect a VITA shade gradient</h2><p>Choose a VITA shade and enter the two endpoint filament colors. Review the estimated incisal-to-cervical gradient, then inspect how the target ratio maps onto a virtual, support-free layer stack.</p></div><aside class="warning"><strong>Color match is an estimate</strong>Calculated ratios use CIELAB reference values and your filament inputs. Confirm physical results with a printed test coupon before relying on a final shade.</aside></section>
+    <div class="layout">
+      <section class="card">
+        <div class="cardhead"><h2>Shade gradient preview</h2><span class="badge">SMOOTH COLOR BLEND</span></div>
+        <div class="body">
+          <div class="message" id="message" role="status"></div>
+          <div class="drop" id="drop">
+            <div><strong id="fileName">Choose a 3D model file</strong><small>STL · OLTP · 3MF · sliced G-code · STEP/STP · OBJ · AMF · SVG</small></div>
+            <button type="button" class="selectbtn" id="chooseFile">Import model or sliced file</button><input id="stlFile" type="file" accept=".gcode,.3mf,.stl,.oltp,.stp,.step,.svg,.amf,.obj,model/stl,application/sla,application/octet-stream">
+          </div>
+          <p class="fineprint" style="margin:-5px 0 12px">Files are parsed in this browser. Import a Bambu Studio sliced <b>.gcode.3mf</b> or <b>.gcode</b> to preview the actual extrusion paths; support, purge, and prime-tower paths are hidden from the shade view. Model files stay in your browser. Save a shaded GLB or USDZ copy below to transfer it yourself; this edition does not upload files or create phone-sharing QR links. STEP/STP loads the CAD reader from jsDelivr. SVG becomes a 2 mm relief; OBJ units are millimeters.</p>
+          <div class="canvasbox"><canvas id="model" aria-label="3D model smooth shade gradient preview"></canvas><div class="viewtip">Drag to orbit · scroll to zoom</div><div class="viewlegend"><b>VITA shade gradient · smooth preview</b></div><div class="empty" id="empty"><div><b>Your 3D model will appear here</b><span>Choose a supported model file to preview the shade gradient.</span></div></div></div>
+          <div class="modelbar"><div class="stats"><div class="stat"><small>Model size</small><b id="dimensions">—</b></div><div class="stat"><small>Triangles</small><b id="faceCount">—</b></div><div class="stat"><small>Calculated layers</small><b id="layerCount">—</b></div><div class="stat"><small>Layer mix profile</small><b id="toolChanges">—</b></div></div><button type="button" class="secondary" id="resetView">Reset view</button></div>
+          <section class="ar-inline" id="arExportCard" aria-label="Local 3D and AR file export">
+            <div class="ar-inline-head"><h3>3D / AR file export</h3><span class="badge">SAVED ON YOUR DEVICE</span></div>
+            <div style="padding:12px;display:grid;gap:10px">
+              <div class="ar-actions"><button type="button" class="secondary" id="saveGlb" disabled>Save GLB</button><button type="button" class="secondary" id="saveUsdz" disabled>Save USDZ (iPhone)</button></div>
+              <div class="ar-status" id="arExportStatus" role="status" style="font-size:14px">Load a 3D model to save its current virtual shade gradient.</div>
+              <p style="margin:0;font-size:14px;line-height:1.5">Exported models include the current shade gradient. Transfer the file to your phone yourself; USDZ can be opened with Quick Look on a supported iPhone. 휴대폰 QR 전송은 이 버전에서 지원되지 않습니다. 파일을 저장해 휴대폰으로 직접 옮겨 주세요. Model files are never uploaded.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="card">
+        <div class="cardhead"><h2>Shade target &amp; blend planner</h2><span class="badge">LIVE CIELAB FIT</span></div>
+        <div class="body controls">
+          <div class="field"><div class="sectionlabel">VITA Easyshade target</div><div class="shade-row"><div><label for="shade">VITA Classical shade</label><select id="shade"><option>A1</option><option>A2</option><option>A3</option><option>A3.5</option><option>A4</option><option>B1</option><option>B2</option><option>B3</option><option>B4</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option><option>D2</option><option>D3</option><option>D4</option></select></div><div><label for="axis">Gradient axis</label><select id="axis"><option value="2" selected>Z height</option><option value="1">Y direction</option><option value="0">X direction</option></select></div></div>
+            <div class="target-lab"><div class="lab-field"><label for="targetL">Target L*</label><input id="targetL" type="number" min="0" max="100" step="0.1"></div><div class="lab-field"><label for="targetA">Target a*</label><input id="targetA" type="number" min="-128" max="127" step="0.1"></div><div class="lab-field"><label for="targetB">Target b*</label><input id="targetB" type="number" min="-128" max="127" step="0.1"></div></div>
+            <div class="data-note">Reference: VITA Classical tab averages measured with VITA Easyshade. You can replace these fields with your own Easyshade reading. <a href="https://doi.org/10.11607/ijp.7235" target="_blank" rel="noreferrer">Dataset · IJP 2023</a></div>
+          </div>
+          <div><div class="sectionlabel">Filament colors · set T0 bright and T1 dark</div><div class="filaments">
+            <div class="filament"><div class="filament-top"><b>Bright filament</b><span class="tool">T0</span></div><input id="brightName" type="text" value="Bright / Incisal" aria-label="Bright filament name"><div class="colorline"><input id="bright" type="color" value="#F2E5C9" aria-label="Bright filament color"><span class="hex" id="brightHex">#F2E5C9</span></div><div class="lab-inline"><label>L*<input id="brightL" type="number" step="0.1"></label><label>a*<input id="brightA" type="number" step="0.1"></label><label>b*<input id="brightB" type="number" step="0.1"></label></div></div>
+            <div class="filament"><div class="filament-top"><b>Dark filament</b><span class="tool">T1</span></div><input id="darkName" type="text" value="Dark / Cervical" aria-label="Dark filament name"><div class="colorline"><input id="dark" type="color" value="#9B7650" aria-label="Dark filament color"><span class="hex" id="darkHex">#9B7650</span></div><div class="lab-inline"><label>L*<input id="darkL" type="number" step="0.1"></label><label>a*<input id="darkA" type="number" step="0.1"></label><label>b*<input id="darkB" type="number" step="0.1"></label></div></div>
+          </div><p class="fineprint" style="margin-top:6px">Use printed-coupon L*a*b* measurements when available. Color-picker Lab values are screen estimates; the blend model interpolates between the two Lab endpoints.</p></div>
+          <div class="calcbox"><div class="calc-top"><div><strong id="shadeLabel">VITA A1 · best single-blend estimate</strong><div class="calc-ratio" id="ratioPair">T0 bright —% &nbsp;·&nbsp; T1 dark —%</div></div><span class="calc-delta" id="deltaReadout">ΔE00 —</span></div><div class="calc-status" id="matchStatus">VITA Easyshade tab reference</div><div class="auto-row"><small id="planMode">AUTO MATCH · axial gradient applied</small><button type="button" class="secondary" id="autoRatio">Calculate &amp; apply</button></div></div>
+          <div class="sliderbox"><div class="sliderhead"><label for="incisal">Incisal dark-filament share</label><output id="incisalOut">Bright 85% · Dark 15%</output></div><div class="ratio-detail">Keep the incisal edge lighter than the cervical region.</div><input id="incisal" type="range" min="0" max="100" step="1" value="15"></div>
+          <div class="sliderbox"><div class="sliderhead"><label for="cervical">Cervical dark-filament share</label><output id="cervicalOut">Bright 35% · Dark 65%</output></div><div class="ratio-detail">Dark share is calculated from the selected shade, then spread across the axis.</div><input id="cervical" type="range" min="0" max="100" step="1" value="65"></div>
+          <div class="mix-summary"><div class="mix-summary-top"><b>Tooth gradient preview</b><span id="shadeCode" class="shade-id">VITA A1</span></div><div class="gradient-strip" id="gradient"></div><div class="ends"><span id="gradientStart">Cervical · darker</span><span id="gradientEnd">Incisal · lighter</span></div></div>
+          <div class="field"><div class="sectionlabel">Incisal edge position</div><div class="orientation"><label class="radio"><input type="radio" name="incisalSide" value="high" checked><span>High end of axis</span></label><label class="radio"><input type="radio" name="incisalSide" value="low"><span>Low end of axis</span></label></div></div>
+          <div class="print-settings" aria-labelledby="sliceSettingsTitle">
+            <div class="sectionlabel" id="sliceSettingsTitle">Bambu Studio · X1C / AMS print setup</div>
+            <div class="slicer-grid">
+              <div class="field"><label for="printerModel">Printer</label><input id="printerModel" type="text" value="Bambu Lab X1 Carbon (X1C)" readonly></div>
+              <div class="field"><label for="nozzleDiameter">Nozzle diameter</label><select id="nozzleDiameter"><option value="0.4" selected>0.4 mm</option><option value="0.2">0.2 mm</option></select></div>
+              <div class="field"><label for="materialFamily">Material family · T0 and T1</label><select id="materialFamily"><option value="PETG" selected>PETG</option><option value="PLA">PLA</option></select></div>
+              <div class="field"><label for="processPreset">Bambu Studio process preset</label><input id="processPreset" type="text" value="Dentium PETG A2"></div>
+            </div>
+            <div class="layer-settings-grid">
+              <div class="sliderbox"><div class="sliderhead"><label for="layerHeight">Virtual shade-preview layer thickness</label><output id="layerOut">0.05 mm</output></div><input id="layerHeight" type="range" min="0.02" max="0.10" step="0.01" value="0.05"></div>
+              <div class="field"><label for="slicerLayerHeight">Bambu Studio layer height</label><select id="slicerLayerHeight"><option value="0.08">0.08 mm</option><option value="0.10">0.10 mm</option><option value="0.12">0.12 mm</option><option value="0.14" selected>0.14 mm</option><option value="0.16">0.16 mm</option><option value="0.18">0.18 mm</option><option value="0.20">0.20 mm</option><option value="0.22">0.22 mm</option><option value="0.24">0.24 mm</option><option value="0.26">0.26 mm</option><option value="0.28">0.28 mm</option></select></div>
+              <div class="first-layer-field"><label for="firstLayerHeight">Bambu Studio first-layer height (mm)</label><input id="firstLayerHeight" type="number" min="0.04" max="0.32" step="0.01" value="0.20"></div>
+            </div>
+            <div class="support-grid">
+              <div class="field"><label for="supportMode">Support type</label><select id="supportMode"><option value="off">Off</option><option value="normal(auto)">Normal · auto</option><option value="tree(auto)" selected>Tree · auto</option></select></div>
+              <div class="field"><label for="supportAngle">Overhang threshold (°)</label><input id="supportAngle" type="number" min="0" max="90" step="1" value="20"></div>
+              <label class="support-toggle"><input id="supportBedOnly" type="checkbox"> Build-plate-only supports</label>
+              <div class="profile-status" id="profileStatus" role="status">X1C · AMS · 0.4 mm nozzle · PETG · Dentium PETG A2 · 0.14 mm slicer layers · Tree(auto), 20°. The shade preview uses separate 0.05 mm virtual layers. Import a Bambu Studio project or sliced .gcode.3mf to read its profile and any saved T0/T1 sequence.</div>
+            </div>
+            <p class="fineprint" style="margin:8px 0 0">The 0.05 mm value controls only the virtual shade preview. Bambu Studio settings are shown separately; this browser page does not slice or send a print to the X1C. Support geometry remains hidden in the shade viewport.</p>
+          </div>
+          <div class="sliderbox"><div class="sliderhead"><label for="curve">Shade ratio profile</label><output id="curveOut">Linear</output></div><div class="ratio-detail">At 100, the T0/T1 target percentage changes at a constant rate from incisal to cervical.</div><input id="curve" type="range" min="60" max="220" step="5" value="100"></div>
+          <div class="bottomrow"><button type="button" class="primary" id="saveCsv" disabled>Export model shade plan · CSV</button><small id="planHint">Load a model to calculate its layer count.</small></div>
+          <p class="fineprint">This is a shade-allocation concept, not a sliced path or machine-ready file. Confirm the displayed shade with calibrated printed coupons before using the estimate in a study.</p>
+        </div>
+      </section>
+    </div>
+    <section class="card layer-card">
+      <div class="cardhead"><h2 id="previewHeading">X1C / AMS shade-mix simulation · virtual layers</h2><span class="badge" id="layerBadge">Ø0.4 MM NOZZLE · 0.05 MM VIRTUAL LAYERS</span></div>
+      <div class="body">
+        <div class="fdm-preview-layout">
+          <div class="fdm-preview-column">
+            <div class="canvasbox fdm-canvasbox"><canvas id="fdmPreview" aria-label="Illustrative X1C shade-mix preview showing a crown building in virtual layers"></canvas><div class="viewtip">Drag to rotate · scroll to zoom</div><div class="viewlegend"><b>Linear T0 / T1 ratio color · idealized layer preview</b></div></div>
+            <div class="fdm-preview-meta"><b id="fdmLayerSummary">12.0 mm virtual crown · 0.05 mm layers</b><span id="fdmShapeMeta">Generated tooth form · no support or raft geometry</span><button type="button" class="secondary" id="resetFdmView">Reset layer view</button></div>
+            <div class="timelapse-controls">
+              <div class="timelapse-top"><div class="timelapse-buttons"><button type="button" class="primary" id="simPlay">▶ Play timelapse</button><button type="button" class="secondary" id="simReset">↺ Reset</button><label for="simSpeed">Speed</label><select id="simSpeed"><option value="15">0.5×</option><option value="30" selected>1×</option><option value="90">3×</option></select></div><div class="timelapse-readouts"><b id="simLayerReadout">L0 / 0 · COMPLETE</b><span id="simToolReadout">MIX · T0 85% / T1 15%</span><span id="simSwapReadout">Linear blend target</span></div></div>
+              <input id="simScrub" type="range" min="0" max="1000" value="1000" aria-label="Seek through simulated print layers">
+              <small id="timelapseNote">Illustrative browser animation of the linear shade target. It is a planning preview, not sliced toolpath output.</small>
+            </div>
+          </div>
+          <div class="fdm-table-column">
+            <div class="layer-meta"><span id="stackModelInfo">Virtual crown · 12.0 mm height · 0.05 mm layers</span><span id="stackCount">240 virtual layers</span></div>
+            <div class="layer-legend"><span class="legend-item"><i class="swatch light" id="lightSwatch"></i><span id="lightLegend">T0 · bright filament</span></span><span class="legend-item"><i class="swatch dark" id="darkSwatch"></i><span id="darkLegend">T1 · dark filament</span></span></div>
+            <div class="stack-head"><span>Layer · Z</span><span>Linear shade blend</span><span>Target T0 / T1 mix (%)</span></div>
+            <div class="stack-scroll" id="stackRows" role="list" aria-label="Virtual layer shade blend and target T0 to T1 ratio"></div>
+            <div class="sequence-box"><div><b id="activeLayerLabel">Selected layer</b><small id="activeLayerShares">Target mix —% · linear shade blend</small><small>Click a row to highlight that layer and inspect its target ratio.</small></div><div class="active-segments" id="activeLayerSegments" aria-label="Selected layer's linear shade blend"></div></div>
+          </div>
+        </div>
+        <p class="fineprint stack-foot" id="stackDisclaimer">Each virtual layer is colored by its linearly interpolated T0/T1 target ratio, avoiding isolated full-layer color bands. This is an ideal shade preview; generating matching X1C G-code requires distributing both filaments over toolpaths and is not connected yet. Supports and rafts are omitted.</p>
+      </div>
+    </section>
+    <div class="footer"><span>Created by Sion Hwang · HAPC shade-planning prototype</span><span>X1C / AMS shade-planning simulation · no physical printer connection</span></div>
+  </main>
+  <script>
+  (()=>{
+    const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],canvas=$('#model'),ctx=canvas.getContext('2d'),fdmCanvas=$('#fdmPreview'),fdmCtx=fdmCanvas.getContext('2d'),state={mesh:null,bambuProfile:null,slicedPaths:null,yaw:-.42,pitch:.22,distance:4.1,drag:null,fdmYaw:-.42,fdmPitch:.22,fdmZoom:1,fdmDrag:null,sliceCache:null,cache:null,raf:0,palette:[],litPalette:[],matchRatio:0,autoMatch:true,activeRow:0,activeLayerNo:0,layerMix:[],simCursor:null,simPlaying:false,simRate:30,simRaf:0,simLastFrame:0,simTransition:null,simPathCache:null,arBridge:null,arBusy:false};
+    const bright=$('#bright'),dark=$('#dark'),axis=$('#axis'),incisal=$('#incisal'),cervical=$('#cervical'),curve=$('#curve'),layerHeight=$('#layerHeight'),slicerLayerHeight=$('#slicerLayerHeight');
+    function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
+    function hex(c){return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase()}
+    function rgbLab(h){let c=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});let x=(c[0]*.4124564+c[1]*.3575761+c[2]*.1804375)/.95047,y=c[0]*.2126729+c[1]*.7151522+c[2]*.072175,z=(c[0]*.0193339+c[1]*.119192+c[2]*.9503041)/1.08883,f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return [116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))]}
+    function labRgb(l){let fy=(l[0]+16)/116,fx=l[1]/500+fy,fz=fy-l[2]/200,inv=t=>t**3>.008856?t**3:(t-16/116)/7.787,x=.95047*inv(fx),y=inv(fy),z=1.08883*inv(fz);let v=[3.2404542*x-1.5371385*y-.4985314*z,-.969266*x+1.8760108*y+.041556*z,.0556434*x-.2040259*y+1.0572252*z];return v.map(q=>Math.max(0,Math.min(255,(q<=.0031308?12.92*q:1.055*Math.pow(Math.max(0,q),1/2.4)-.055)*255)))}
+    const vitaLabs={A1:[80.1,-0.8,14.3],A2:[77.6,.4,18.8],A3:[73.9,1.3,21.4],'A3.5':[70.2,2,24.3],A4:[66.4,3.3,25.3],B1:[79.4,-1.3,13.1],B2:[80.1,-.8,18.9],B3:[74,.6,24.4],B4:[72,1.3,26.2],C1:[73.1,-.4,14.1],C2:[70.9,.6,19.2],C3:[67.4,1.1,20.4],C4:[62.1,2.7,21.9],D2:[72,.1,11.5],D3:[70.3,.9,17.2],D4:[70,.1,21.7]};
+    function setLabFromSwatch(prefix,color){const v=rgbLab(color);['L','A','B'].forEach((k,i)=>$('#'+prefix+k).value=v[i].toFixed(1))}
+    function getLab(prefix,fallback){const v=['L','A','B'].map(k=>parseFloat($('#'+prefix+k).value));return v.every(Number.isFinite)?v:fallback}
+    function targetLab(){const v=['targetL','targetA','targetB'].map(id=>parseFloat($('#'+id).value));return v.every(Number.isFinite)?v:null}
+    function filamentLab(prefix,color){return getLab(prefix,rgbLab(color.value))}
+    function setShadeTarget(){const v=vitaLabs[$('#shade').value]||vitaLabs.A1;['targetL','targetA','targetB'].forEach((id,i)=>$('#'+id).value=v[i].toFixed(1))}
+    function ciede2000(x,y){const rad=Math.PI/180,deg=180/Math.PI,L1=x[0],a1=x[1],b1=x[2],L2=y[0],a2=y[1],b2=y[2],C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cbar=(C1+C2)/2,G=.5*(1-Math.sqrt(Cbar**7/(Cbar**7+25**7))),a1p=(1+G)*a1,a2p=(1+G)*a2,C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2),h=v=>{let q=Math.atan2(v[1],v[0])*deg;return q<0?q+360:q},h1p=h([a1p,b1]),h2p=h([a2p,b2]),dLp=L2-L1,dCp=C2p-C1p,dh=C1p*C2p===0?0:(Math.abs(h2p-h1p)<=180?h2p-h1p:h2p<=h1p?h2p-h1p+360:h2p-h1p-360),dHp=2*Math.sqrt(C1p*C2p)*Math.sin(dh*rad/2),Lbar=(L1+L2)/2,Cbarp=(C1p+C2p)/2,hbar=C1p*C2p===0?h1p+h2p:Math.abs(h1p-h2p)<=180?(h1p+h2p)/2:h1p+h2p<360?(h1p+h2p+360)/2:(h1p+h2p-360)/2,T=1-.17*Math.cos((hbar-30)*rad)+.24*Math.cos(2*hbar*rad)+.32*Math.cos((3*hbar+6)*rad)-.20*Math.cos((4*hbar-63)*rad),dTheta=30*Math.exp(-(((hbar-275)/25)**2)),Rc=2*Math.sqrt(Cbarp**7/(Cbarp**7+25**7)),Sl=1+.015*((Lbar-50)**2)/Math.sqrt(20+(Lbar-50)**2),Sc=1+.045*Cbarp,Sh=1+.015*Cbarp*T,Rt=-Math.sin(2*dTheta*rad)*Rc;return Math.sqrt((dLp/Sl)**2+(dCp/Sc)**2+(dHp/Sh)**2+Rt*(dCp/Sc)*(dHp/Sh))}
+    function findBlend(){const t=targetLab();if(!t)return null;const a=filamentLab('bright',bright),b=filamentLab('dark',dark);let best={t:0,de:Infinity};for(let i=0;i<=1000;i++){const q=i/1000,c=a.map((v,j)=>v+(b[j]-v)*q),de=ciede2000(t,c);if(de<best.de)best={t:q,de,lab:c}}state.matchRatio=best.t*100;return best}
+    function buildPalette(){let a=filamentLab('bright',bright),b=filamentLab('dark',dark);state.palette=new Array(1001);state.litPalette=new Array(1001);for(let i=0;i<=1000;i++){let t=i/1000,c=labRgb(a.map((v,j)=>v+(b[j]-v)*t));state.palette[i]=c;state.litPalette[i]=new Array(12);for(let l=0;l<12;l++){let k=.42+l*.065;state.litPalette[i][l]=hex(c.map(v=>v*k))}}}
+    function mixIndex(darkPercent){return Math.max(0,Math.min(1000,Math.round(darkPercent*10)))}
+    function mixColor(darkPercent){return hex(state.palette[mixIndex(darkPercent)]||rgb(bright.value))}
+    function mixTextColor(darkPercent){return darkPercent>48?'#fff':'#332d27'}
+    function updateMatch(){const best=findBlend();if(!best){$('#ratioPair').textContent='Enter target L*a*b* values to calculate.';$('#deltaReadout').textContent='ΔE00 —';$('#matchStatus').textContent='Target values are incomplete.';return null}const darkPct=Math.round(best.t*1000)/10;$('#ratioPair').innerHTML=`T0 bright <b>${(100-darkPct).toFixed(1)}%</b> &nbsp;·&nbsp; T1 dark <b>${darkPct.toFixed(1)}%</b>`;$('#deltaReadout').textContent=`ΔE00 ${best.de.toFixed(2)}`;$('#matchStatus').textContent=best.de>3?'Nearest blend on this two-filament color line; the target remains outside this approximate blend.':'Nearest blend on the current two-filament color line. Match is an estimate.';return best}
+    function applyAutoRatio(){const best=updateMatch();if(!best)return;const center=best.t*100,spread=36,q=Math.pow(.5,+curve.value/100),incHigh=$('input[name="incisalSide"]:checked').value==='high',inc=incHigh?center-spread*(1-q):center-spread*q,cer=incHigh?center+spread*q:center+spread*(1-q);incisal.value=Math.round(Math.max(0,Math.min(100,inc)));cervical.value=Math.round(Math.max(0,Math.min(100,cer)));state.autoMatch=true;updateUI(true)}
+    function meshFromRaw(raw,name='Imported model',unit='mm'){
+      if(!raw||raw.length<9||raw.length%9)throw Error('No complete triangle mesh was found in this file.');
+      const unitFactor=typeof unit==='number'?unit:1,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+      for(let i=0;i<raw.length;i+=3)for(let k=0;k<3;k++){
+        const v=Number(raw[i+k])*unitFactor;
+        if(!Number.isFinite(v))throw Error('The model contains a non-numeric coordinate.');
+        raw[i+k]=v;lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v)
+      }
+      const dims=hi.map((v,k)=>v-lo[k]),largest=Math.max(...dims);
+      if(!largest)throw Error('Could not calculate the model dimensions.');
+      const center=lo.map((v,k)=>(v+hi[k])/2),scale=2/largest,pos=new Float32Array(raw.length),norm=new Float32Array(raw.length);
+      for(let i=0;i<raw.length;i+=9){
+        const ax=raw[i],ay=raw[i+1],az=raw[i+2],ux=raw[i+3]-ax,uy=raw[i+4]-ay,uz=raw[i+5]-az;
+        const vx=raw[i+6]-ax,vy=raw[i+7]-ay,vz=raw[i+8]-az;
+        let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=Math.hypot(nx,ny,nz)||1;
+        nx/=len;ny/=len;nz/=len;
+        for(let j=0;j<3;j++){
+          const q=i+j*3;pos[q]=(raw[q]-center[0])*scale;pos[q+1]=(raw[q+1]-center[1])*scale;pos[q+2]=(raw[q+2]-center[2])*scale;
+          norm[q]=nx;norm[q+1]=ny;norm[q+2]=nz
+        }
+      }
+      return {pos,norm,dims,faces:raw.length/9,scale,name}
+    }
+    function parseStlRaw(buffer,oltp=false){
+      if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<84)throw Error('This file is too small to be a valid STL mesh.');
+      const dv=new DataView(buffer),prefix=new TextDecoder().decode(new Uint8Array(buffer,0,Math.min(buffer.byteLength,1024))).trimStart().toLowerCase();
+      const looksAscii=/^solid(?:\s|$)/.test(prefix)&&/\bfacet\s+normal\b/.test(prefix)&&/\bvertex\b/.test(prefix);
+      const starts=oltp?[256,80]:[80,256];
+      for(const countAt of starts){
+        if(countAt+4>buffer.byteLength)continue;
+        const n=dv.getUint32(countAt,true),dataAt=countAt+4,expected=dataAt+n*50;
+        if(n>0&&expected<=buffer.byteLength&&(expected===buffer.byteLength||!looksAscii)){
+          const raw=new Float32Array(n*9);
+          for(let i=0;i<n;i++){const offset=dataAt+i*50+12;for(let j=0;j<9;j++)raw[i*9+j]=dv.getFloat32(offset+j*4,true)}
+          return raw
+        }
+      }
+      if(looksAscii||/^\s*(?:solid|facet|\/\/|#)/i.test(prefix)){
+        const txt=new TextDecoder().decode(buffer),re=/vertex\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/ig,arr=[];let m;
+        while((m=re.exec(txt)))arr.push(+m[1],+m[2],+m[3]);
+        if(arr.length>=9&&arr.length%9===0)return Float32Array.from(arr)
+      }
+      throw Error(oltp?'Could not read this OLTP/STL mesh. OLTP files must contain a 256-byte STL header followed by binary triangle data.':'Could not read this STL mesh. Choose a valid ASCII or binary STL file.');
+    }
+    function parseStl(buffer,oltp=false){return meshFromRaw(parseStlRaw(buffer,oltp))}
+    function parseObj(text){
+      const vertices=[],raw=[];
+      for(const line0 of text.split(/\r?\n/)){
+        const line=line0.trim();if(!line||line[0]==='#')continue;
+        const parts=line.split(/\s+/);
+        if(parts[0]==='v'&&parts.length>=4){vertices.push([+parts[1],+parts[2],+parts[3]]);continue}
+        if(parts[0]!=='f'||parts.length<4)continue;
+        const face=parts.slice(1).map(token=>{const ix=parseInt(token.split('/')[0],10);return ix<0?vertices.length+ix:ix-1});
+        for(let j=1;j<face.length-1;j++)for(const ix of [face[0],face[j],face[j+1]]){
+          const v=vertices[ix];if(!v)throw Error('OBJ face refers to a vertex that is missing.');raw.push(v[0],v[1],v[2])
+        }
+      }
+      return meshFromRaw(raw,'Imported OBJ · units assumed mm')
+    }
+    function xmlNodes(root,name){const all=Array.from(root.getElementsByTagName('*'));return name==='*'?all:all.filter(el=>(el.localName||el.nodeName.split(':').pop())===name)}
+    function xmlChildren(root,name){return Array.from(root.children||[]).filter(el=>(el.localName||el.nodeName.split(':').pop())===name)}
+    function xmlChild(root,name){return xmlChildren(root,name)[0]||null}
+    function xmlNumber(root,name,fallback=0){const el=xmlChild(root,name),v=el?parseFloat(el.textContent):fallback;return Number.isFinite(v)?v:fallback}
+    function xmlDoc(text,label){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error(label+' is not valid XML.');return doc}
+    function unitScale(unit){return ({micron:.001,micrometer:.001,micrometre:.001,millimeter:1,millimetre:1,centimeter:10,centimetre:10,meter:1000,metre:1000,inch:25.4,foot:304.8})[String(unit||'millimeter').toLowerCase()]||1}
+    function parseAmf(text){
+      const doc=xmlDoc(text,'AMF'),root=doc.documentElement,units=unitScale(root.getAttribute('unit')),objects=xmlNodes(root,'object'),byId=new Map(objects.map(o=>[o.getAttribute('id'),o])),raw=[];
+      function appendObject(id,shift=[0,0,0],rot=[0,0,0]){
+        const object=byId.get(id);if(!object)return;
+        const meshNodes=xmlChildren(object,'mesh');
+        for(const mesh of meshNodes){
+          const vs=xmlChild(mesh,'vertices');if(!vs)continue;
+          const verts=xmlChildren(vs,'vertex').map(v=>{const c=xmlChild(v,'coordinates');return c?[xmlNumber(c,'x'),xmlNumber(c,'y'),xmlNumber(c,'z')]:[0,0,0]});
+          for(const volume of xmlChildren(mesh,'volume'))for(const tri of xmlChildren(volume,'triangle')){
+            const inds=['v1','v2','v3'].map(n=>parseInt(xmlChild(tri,n)?.textContent,10));
+            if(inds.some(i=>!Number.isInteger(i)||!verts[i]))continue;
+            for(const i of inds){let [x,y,z]=verts[i];
+              const rx=rot[0]*Math.PI/180,ry=rot[1]*Math.PI/180,rz=rot[2]*Math.PI/180;
+              let yy=y*Math.cos(rx)-z*Math.sin(rx),zz=y*Math.sin(rx)+z*Math.cos(rx);y=yy;z=zz;
+              let xx=x*Math.cos(ry)+z*Math.sin(ry);zz=-x*Math.sin(ry)+z*Math.cos(ry);x=xx;z=zz;
+              xx=x*Math.cos(rz)-y*Math.sin(rz);yy=x*Math.sin(rz)+y*Math.cos(rz);x=xx;y=yy;
+              raw.push(x+shift[0],y+shift[1],z+shift[2])
+            }
+          }
+        }
+      }
+      const instances=xmlNodes(root,'instance').filter(x=>x.hasAttribute('objectid'));
+      if(instances.length)for(const inst of instances)appendObject(inst.getAttribute('objectid'),[xmlNumber(inst,'deltax'),xmlNumber(inst,'deltay'),xmlNumber(inst,'deltaz')],[xmlNumber(inst,'rx'),xmlNumber(inst,'ry'),xmlNumber(inst,'rz')]);
+      else for(const object of objects)appendObject(object.getAttribute('id'));
+      return meshFromRaw(raw,'Imported AMF',units)
+    }
+    async function inflateRaw(bytes){
+      if(typeof DecompressionStream!=='function')throw Error('This browser cannot decompress 3MF ZIP data. Open the page in a current Chrome, Edge, or Firefox browser.');
+      try{const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+      catch(e){throw Error('Could not decompress a file inside this 3MF archive: '+(e.message||'unsupported ZIP compression.'))}
+    }
+    async function readZipEntries(buffer){
+      const dv=new DataView(buffer);let eocd=-1;
+      for(let i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65557);i--)if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+      if(eocd<0)throw Error('This 3MF file is not a valid ZIP archive.');
+      const count=dv.getUint16(eocd+10,true),centralAt=dv.getUint32(eocd+16,true),decoder=new TextDecoder(),entries=new Map();let at=centralAt;
+      for(let i=0;i<count;i++){
+        if(at+46>buffer.byteLength||dv.getUint32(at,true)!==0x02014b50)throw Error('This 3MF ZIP directory is damaged.');
+        const flags=dv.getUint16(at+8,true),method=dv.getUint16(at+10,true),packed=dv.getUint32(at+20,true),unpacked=dv.getUint32(at+24,true),nameLen=dv.getUint16(at+28,true),extraLen=dv.getUint16(at+30,true),commentLen=dv.getUint16(at+32,true),localAt=dv.getUint32(at+42,true);
+        if(packed===0xffffffff||unpacked===0xffffffff||localAt===0xffffffff)throw Error('This 3MF uses ZIP64 entries that this browser importer cannot read yet.');
+        const name=decoder.decode(new Uint8Array(buffer,at+46,nameLen));at+=46+nameLen+extraLen+commentLen;
+        const lower=name.toLowerCase(),keep=/\.model$/i.test(name)||/^metadata\/(?:project_settings\.config|filament_sequence\.json|model_settings\.config|plate_1\.json|[^/]+\.gcode)$/i.test(lower);
+        if(name.endsWith('/')||!keep)continue;
+        if(flags&1)throw Error('This 3MF archive is password protected.');
+        if(dv.getUint32(localAt,true)!==0x04034b50)throw Error('This 3MF contains a damaged ZIP entry.');
+        const localName=dv.getUint16(localAt+26,true),localExtra=dv.getUint16(localAt+28,true),dataAt=localAt+30+localName+localExtra,compressed=new Uint8Array(buffer,dataAt,packed);
+        let content;if(method===0)content=new Uint8Array(compressed);else if(method===8)content=await inflateRaw(compressed);else throw Error('This 3MF uses an unsupported ZIP compression method ('+method+').');
+        entries.set(name,content)
+      }
+      return entries
+    }
+    async function parseGcodeToolpath(text){
+      const lines=String(text||'').split(/\r?\n/),layers=[],bounds={minX:Infinity,minY:Infinity,minZ:Infinity,maxX:-Infinity,maxY:-Infinity,maxZ:-Infinity},meta={filamentColors:[],filamentTypes:[],filamentNames:[],nozzle:null,layerHeight:null,totalLayerNumber:null};
+      let x=0,y=0,z=0,e=0,xyzAbsolute=true,eAbsolute=false,unit=1,tool=0,layerIndex=-1,width=.4,height=.2,feature='',inWipe=false,inFlush=false,toolChanges=0,firstPathTool=null;
+      const ensureLayer=()=>{if(layerIndex<0)layerIndex=0;while(layers.length<=layerIndex)layers.push({z:Number.isFinite(z)?z:0,height,segments:[],extrusion:[0,0],paths:[0,0]});return layers[layerIndex]};
+      const numberPattern='(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))',skippedFeature=/support|prime tower|wipe tower|skirt|brim|raft|purge|flush|wipe/i;
+      const parseList=value=>String(value||'').split(/[;,]/).map(v=>v.trim().replace(/^['"]|['"]$/g,'')).filter(Boolean);
+      const isExcluded=()=>inWipe||inFlush||skippedFeature.test(feature);
+      function addSegment(x0,y0,z0,x1,y1,z1,de){
+        if(layerIndex<0||de<=1e-7||Math.hypot(x1-x0,y1-y0,z1-z0)<=1e-6||isExcluded())return;
+        const layer=ensureLayer(),segment={x0,y0,z0,x1,y1,z1,tool,width:Math.max(.12,width),height:Math.max(.04,height),feature,e:de};
+        layer.segments.push(segment);layer.extrusion[tool]+=de;layer.paths[tool]++;
+        if(firstPathTool===null)firstPathTool=tool;else if(firstPathTool!==tool){toolChanges++;firstPathTool=tool}
+        bounds.minX=Math.min(bounds.minX,x0,x1);bounds.maxX=Math.max(bounds.maxX,x0,x1);bounds.minY=Math.min(bounds.minY,y0,y1);bounds.maxY=Math.max(bounds.maxY,y0,y1);bounds.minZ=Math.min(bounds.minZ,z0,z1);bounds.maxZ=Math.max(bounds.maxZ,z0,z1)
+      }
+      for(let lineIndex=0;lineIndex<lines.length;lineIndex++){
+        const trim=lines[lineIndex].trim();
+        if(trim.startsWith(';')){
+          const comment=trim.slice(1).trim(),zm=comment.match(new RegExp('^Z_HEIGHT\\s*:\\s*'+numberPattern,'i')),hm=comment.match(new RegExp('^(?:LAYER_HEIGHT|HEIGHT)\\s*:\\s*'+numberPattern,'i')),wm=comment.match(new RegExp('^(?:LINE_WIDTH|WIDTH)\\s*:\\s*'+numberPattern,'i')),fm=comment.match(/^(?:FEATURE|TYPE)\s*:\s*(.+)$/i),cm=comment.match(/^filament_colour\s*[=:]\s*(.+)$/i),tm=comment.match(/^filament_type\s*[=:]\s*(.+)$/i),nm=comment.match(/^filament_settings_id\s*[=:]\s*(.+)$/i),nozzleMatch=comment.match(new RegExp('^nozzle_diameter\\s*[=:]\\s*'+numberPattern,'i')),heightMatch=comment.match(new RegExp('^layer_height\\s*[=:]\\s*'+numberPattern,'i')),totalMatch=comment.match(/^total layer number\s*:\s*(\d+)/i);
+          if(cm)meta.filamentColors=parseList(cm[1]);if(tm)meta.filamentTypes=parseList(tm[1]);if(nm)meta.filamentNames=parseList(nm[1]);if(nozzleMatch)meta.nozzle=Number(nozzleMatch[1]);if(heightMatch)meta.layerHeight=Number(heightMatch[1]);if(totalMatch)meta.totalLayerNumber=Number(totalMatch[1]);
+          if(/^CHANGE_LAYER\b|^LAYER_CHANGE\b/i.test(comment)){layerIndex=Math.max(0,layerIndex+1);ensureLayer()}
+          if(/^WIPE_TOWER_START\b/i.test(comment))inWipe=true;if(/^WIPE_TOWER_END\b/i.test(comment))inWipe=false;
+          if(/^FLUSH_START\b/i.test(comment))inFlush=true;if(/^FLUSH_END\b/i.test(comment))inFlush=false;
+          if(zm){z=Number(zm[1])*unit;ensureLayer().z=z}
+          if(hm){height=Number(hm[1])*unit;if(layerIndex>=0)ensureLayer().height=height}
+          if(wm)width=Number(wm[1])*unit;
+          if(fm)feature=fm[1].trim();
+          if(lineIndex%16000===0)await new Promise(resolve=>setTimeout(resolve,0));
+          continue
+        }
+        if(!trim||trim.startsWith('{'))continue;
+        const code=trim.split(';',1)[0].trim();
+        if(/^G20\b/i.test(code)){unit=25.4;continue}if(/^G21\b/i.test(code)){unit=1;continue}
+        if(/^G90\b/i.test(code)){xyzAbsolute=true;continue}if(/^G91\b/i.test(code)){xyzAbsolute=false;continue}
+        if(/^M82\b/i.test(code)){eAbsolute=true;continue}if(/^M83\b/i.test(code)){eAbsolute=false;continue}
+        const toolMatch=code.match(/^T([01])\s*$/i);if(toolMatch){tool=Number(toolMatch[1]);continue}
+        if(/^G92\b/i.test(code)){
+          const args={};for(const m of code.matchAll(new RegExp('([XYZE])\\s*'+numberPattern,'gi')))args[m[1].toUpperCase()]=Number(m[2])*unit;
+          if(args.X!=null)x=args.X;if(args.Y!=null)y=args.Y;if(args.Z!=null)z=args.Z;if(args.E!=null)e=args.E;continue
+        }
+        const motion=code.match(/^(G[0123])\b/i);if(!motion)continue;
+        const args={};for(const m of code.matchAll(new RegExp('([XYZEFIJK])\\s*'+numberPattern,'gi')))args[m[1].toUpperCase()]=Number(m[2]);
+        const nx=args.X==null?x:(xyzAbsolute?args.X*unit:x+args.X*unit),ny=args.Y==null?y:(xyzAbsolute?args.Y*unit:y+args.Y*unit),nz=args.Z==null?z:(xyzAbsolute?args.Z*unit:z+args.Z*unit);
+        let de=0;if(args.E!=null){const nextE=args.E*unit;de=eAbsolute?nextE-e:nextE;e=eAbsolute?nextE:e+nextE}
+        const kind=motion[1].toUpperCase();
+        if((kind==='G2'||kind==='G3')&&(args.I!=null||args.J!=null)&&de>1e-7){
+          const cx=x+(args.I||0)*unit,cy=y+(args.J||0)*unit,rx=x-cx,ry=y-cy,radius=Math.hypot(rx,ry),a0=Math.atan2(ry,rx),a1=Math.atan2(ny-cy,nx-cx);let delta=a1-a0;
+          if(kind==='G2'){while(delta>=0)delta-=Math.PI*2}else{while(delta<=0)delta+=Math.PI*2}
+          if(Math.hypot(nx-x,ny-y)<1e-6&&Math.abs(delta)<1e-6)delta=kind==='G2'?-Math.PI*2:Math.PI*2;
+          const arcLength=Math.abs(delta)*radius,steps=Math.max(2,Math.ceil(Math.abs(delta)/(Math.PI/18)),Math.ceil(arcLength/.6));let px=x,py=y,pz=z;
+          for(let step=1;step<=steps;step++){
+            const t=step/steps,angle=a0+delta*t,tx=step===steps?nx:cx+Math.cos(angle)*radius,ty=step===steps?ny:cy+Math.sin(angle)*radius,tz=z+(nz-z)*t;
+            addSegment(px,py,pz,tx,ty,tz,de/steps);px=tx;py=ty;pz=tz
+          }
+        }else addSegment(x,y,z,nx,ny,nz,de);
+        x=nx;y=ny;z=nz;
+        if(lineIndex%16000===0)await new Promise(resolve=>setTimeout(resolve,0))
+      }
+      const usable=layers.filter(layer=>layer.segments.length);
+      if(!usable.length)throw Error('No printable extrusion paths were found. This file may be unsliced, or its motion format may not be supported. Import a Bambu sliced .gcode or .gcode.3mf.');
+      let lastZ=usable[0].z;for(const layer of usable){if(!Number.isFinite(layer.z)||layer.z===0){layer.z=lastZ}else lastZ=layer.z}
+      const segmentCount=usable.reduce((sum,layer)=>sum+layer.segments.length,0),filamentColors=meta.filamentColors.map(value=>{let color=value.replace(/^#/,'' );if(color.length===8)color=color.slice(0,6);return /^[0-9a-f]{6}$/i.test(color)?'#'+color.toUpperCase():null}).filter(Boolean);
+      return {layers:usable,bounds,toolChanges,segmentCount,sourceLayerCount:layers.length,supportSegmentsOmitted:true,unit:'mm',filamentColors,filamentTypes:meta.filamentTypes,filamentNames:meta.filamentNames,nozzle:meta.nozzle,layerHeight:meta.layerHeight,totalLayerNumber:meta.totalLayerNumber}
+    }
+    function parseTransform(text){
+      const a=String(text||'').trim().split(/\s+/).map(Number);
+      return a.length===12&&a.every(Number.isFinite)?a:[1,0,0,0,1,0,0,0,1,0,0,0]
+    }
+    function applyTransform(t,p){return [t[0]*p[0]+t[1]*p[1]+t[2]*p[2]+t[9],t[3]*p[0]+t[4]*p[1]+t[5]*p[2]+t[10],t[6]*p[0]+t[7]*p[1]+t[8]*p[2]+t[11]]}
+    function multiplyTransform(a,b){
+      const c=new Array(12);for(let r=0;r<3;r++)for(let col=0;col<3;col++)c[r*3+col]=a[r*3]*b[col]+a[r*3+1]*b[3+col]+a[r*3+2]*b[6+col];
+      const tr=applyTransform(a,[b[9],b[10],b[11]]);c[9]=tr[0];c[10]=tr[1];c[11]=tr[2];return c
+    }
+    function parseBambuProfile(entries){
+      const entry=(suffix)=>[...entries].find(([name])=>name.toLowerCase()===suffix.toLowerCase())?.[1]||null;
+      const decode=(bytes)=>bytes?new TextDecoder().decode(bytes):'';
+      let settings=null,sequenceMeta=null,plateMeta=null,modelXml='';
+      try{const raw=entry('Metadata/project_settings.config');if(raw)settings=JSON.parse(decode(raw))}catch(e){}
+      try{const raw=entry('Metadata/filament_sequence.json');if(raw)sequenceMeta=JSON.parse(decode(raw))}catch(e){}
+      try{const raw=entry('Metadata/plate_1.json');if(raw)plateMeta=JSON.parse(decode(raw))}catch(e){}
+      modelXml=decode(entry('Metadata/model_settings.config'));
+      if(!settings&&!sequenceMeta&&!modelXml&&!plateMeta)return null;
+      const list=value=>Array.isArray(value)?value:value==null?[]:[value],first=value=>list(value)[0],num=value=>{const n=Number(first(value));return Number.isFinite(n)?n:null};
+      const getSequence=()=>{const plate=sequenceMeta?.plate_1||sequenceMeta;return Array.isArray(plate?.sequence)?plate.sequence:[]};
+      let objectExtruders=[];
+      if(modelXml)try{const doc=xmlDoc(modelXml,'Bambu model settings');for(const object of xmlNodes(doc,'object')){const tag=xmlNodes(object,'metadata').find(el=>el.getAttribute('key')==='extruder');const value=tag&&Number(tag.getAttribute('value'));if(Number.isFinite(value)&&value>0)objectExtruders.push(value)}}catch(e){}
+      const gcodeEntry=[...entries].find(([name])=>/^metadata\/[^/]+\.gcode$/i.test(name));
+      let gcodeTools=[],gcodeLayerCount=0;
+      if(gcodeEntry){const text=decode(gcodeEntry[1]);gcodeTools=[...text.matchAll(/^\s*T([01])\s*$/gm)].map(m=>Number(m[1]));gcodeLayerCount=(text.match(/^;LAYER_CHANGE\s*$/gm)||[]).length||((text.match(/^;LAYER:\d+\s*$/gm)||[]).length)}
+      let switches=0;for(let i=1;i<gcodeTools.length;i++)if(gcodeTools[i]!==gcodeTools[i-1])switches++;
+      const filamentTypes=list(settings?.filament_type).map(v=>String(v)),colors=list(settings?.filament_colour).map(v=>String(v)),presets=list(settings?.filament_settings_id).map(v=>String(v)),sequence=getSequence();
+      return {
+        printer:String(settings?.printer_model||''),printerPreset:String(settings?.printer_settings_id||''),nozzle:num(settings?.nozzle_diameter)||num(settings?.printer_variant),
+        layerHeight:num(settings?.layer_height),firstLayerHeight:num(settings?.initial_layer_print_height),process:String(settings?.print_settings_id||''),
+        materialTypes:filamentTypes,colors,presets,filamentMap:list(settings?.filament_map).map(String),
+        supportEnabled:['1','true','yes'].includes(String(settings?.enable_support||'').toLowerCase()),supportType:String(settings?.support_type||'off'),
+        supportAngle:num(settings?.support_threshold_angle),supportBedOnly:['1','true','yes'].includes(String(settings?.support_on_build_plate_only||'').toLowerCase()),
+        minLayerHeight:num(settings?.min_layer_height),maxLayerHeight:num(settings?.max_layer_height),objectExtruders:[...new Set(objectExtruders)],
+        sequenceLength:sequence.length,gcodeIncluded:!!gcodeEntry,gcodeToolCount:new Set(gcodeTools).size,gcodeSwitches:switches,gcodeLayerCount
+      }
+    }
+    async function parse3mf(buffer){
+      const entries=await readZipEntries(buffer),models=[...entries].filter(([name])=>/\.model$/i.test(name));
+      if(!models.length)throw Error('No 3D model XML was found inside this 3MF archive.');
+      const chosen=models.find(([name])=>/3dmodel\.model$/i.test(name))||models[0],doc=xmlDoc(new TextDecoder().decode(chosen[1]),'3MF model'),root=doc.documentElement,units=unitScale(root.getAttribute('unit')),objects=xmlNodes(root,'object'),byId=new Map(objects.map(o=>[o.getAttribute('id'),o])),raw=[];
+      function appendObject(id,tf,trail=new Set()){
+        if(trail.has(id))return;const object=byId.get(id);if(!object)return;const nextTrail=new Set(trail);nextTrail.add(id);
+        const mesh=xmlChild(object,'mesh');
+        if(mesh){
+          const vertsNode=xmlChild(mesh,'vertices'),trisNode=xmlChild(mesh,'triangles');if(!vertsNode||!trisNode)return;
+          const verts=xmlChildren(vertsNode,'vertex').map(v=>[parseFloat(v.getAttribute('x')),parseFloat(v.getAttribute('y')),parseFloat(v.getAttribute('z'))]);
+          for(const tri of xmlChildren(trisNode,'triangle')){
+            const inds=['v1','v2','v3'].map(k=>parseInt(tri.getAttribute(k),10));if(inds.some(i=>!Number.isInteger(i)||!verts[i]))continue;
+            for(const i of inds)raw.push(...applyTransform(tf,verts[i]))
+          }
+          return
+        }
+        const components=xmlChild(object,'components');if(components)for(const comp of xmlChildren(components,'component'))appendObject(comp.getAttribute('objectid'),multiplyTransform(tf,parseTransform(comp.getAttribute('transform'))),nextTrail)
+      }
+      const build=xmlChild(root,'build'),items=build?xmlChildren(build,'item'):[];
+      if(items.length)for(const item of items)appendObject(item.getAttribute('objectid'),parseTransform(item.getAttribute('transform')));
+      else for(const o of objects)if(xmlChild(o,'mesh')||xmlChild(o,'components'))appendObject(o.getAttribute('id'),parseTransform(null));
+      const mesh=meshFromRaw(raw,'Imported 3MF',units);mesh.bambuProfile=parseBambuProfile(entries);
+      const slicedEntry=[...entries].find(([name])=>/^metadata\/[^/]+\.gcode$/i.test(name));if(slicedEntry)mesh.slicedPaths=await parseGcodeToolpath(new TextDecoder().decode(slicedEntry[1]));return mesh
+    }
+    let occtPromise=null;
+    function loadOcctEngine(){
+      if(window.occtimportjs)return Promise.resolve(window.occtimportjs);
+      if(occtPromise)return occtPromise;
+      occtPromise=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/occt-import-js@0.0.24/dist/occt-import-js.js';script.async=true;
+        script.onload=()=>window.occtimportjs?resolve(window.occtimportjs):reject(Error('STEP mesh engine loaded without its browser API.'));
+        script.onerror=()=>reject(Error('STEP/STP import needs an internet connection to load the CAD mesh engine from jsDelivr. The model itself stays in this browser.'));
+        document.head.appendChild(script)
+      });return occtPromise
+    }
+    async function parseStep(buffer){
+      const factory=await loadOcctEngine(),engine=await factory(),result=engine.ReadStepFile(new Uint8Array(buffer),{linearUnit:'millimeter',linearDeflectionType:'absolute_value',linearDeflection:.05,angularDeflection:.5});
+      if(!result||!result.success||!Array.isArray(result.meshes))throw Error('The STEP/STP file could not be tessellated into triangles.');
+      const raw=[];
+      for(const mesh of result.meshes){
+        const attr=mesh.attributes&&mesh.attributes.position,pos=attr&&(attr.array||attr),index=mesh.index&&(mesh.index.array||mesh.index);
+        if(!pos)continue;
+        if(index&&index.length){for(let i=0;i+2<index.length;i+=3){for(let j=0;j<3;j++){const q=index[i+j]*3;raw.push(pos[q],pos[q+1],pos[q+2])}}}
+        else for(let i=0;i+8<pos.length;i+=9)raw.push(pos[i],pos[i+1],pos[i+2],pos[i+3],pos[i+4],pos[i+5],pos[i+6],pos[i+7],pos[i+8])
+      }
+      return meshFromRaw(raw,'Imported STEP/STP')
+    }
+    function svgLengthMm(text,fallback){
+      const m=String(text||'').trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))(mm|cm|in|ft|px|pt|pc)?$/i);if(!m)return fallback;
+      const n=+m[1],u=(m[2]||'px').toLowerCase();return n*({mm:1,cm:10,in:25.4,ft:304.8,px:25.4/96,pt:25.4/72,pc:25.4/6}[u]||1)
+    }
+    async function parseSvg(text){
+      const doc=xmlDoc(text,'SVG'),root=doc.documentElement;if((root.localName||'').toLowerCase()!=='svg')throw Error('This file is not an SVG document.');
+      if(!root.hasAttribute('xmlns'))root.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      for(const bad of [...xmlNodes(root,'script'),...xmlNodes(root,'foreignObject')])bad.remove();
+      for(const el of [root,...xmlNodes(root,'*')])for(const attr of [...el.attributes]){
+        if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
+        else if(/(?:href|src)$/i.test(attr.name)&&attr.value&&!attr.value.startsWith('#')&&!attr.value.startsWith('data:'))el.removeAttribute(attr.name);
+        else if(/url\(\s*['"]?https?:/i.test(attr.value))el.removeAttribute(attr.name)
+      }
+      const vb=(root.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number),vw=vb.length===4&&vb.every(Number.isFinite)?Math.abs(vb[2]):0,vh=vb.length===4&&vb.every(Number.isFinite)?Math.abs(vb[3]):0;
+      const mmW=svgLengthMm(root.getAttribute('width'),vw?vw*25.4/96:40),mmH=svgLengthMm(root.getAttribute('height'),vh?vh*25.4/96:(vw?mmW*vh/vw:40));
+      const aspect=mmW/Math.max(mmH,1e-6),maxSide=384,pw=Math.max(1,Math.round(aspect>=1?maxSide:maxSide*aspect)),ph=Math.max(1,Math.round(aspect>=1?maxSide/aspect:maxSide));
+      const blob=new Blob([new XMLSerializer().serializeToString(root)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),img=new Image();
+      try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('The SVG could not be rendered. Check that it contains visible vector shapes.'));img.src=url})}
+      finally{URL.revokeObjectURL(url)}
+      const canvas=document.createElement('canvas');canvas.width=pw;canvas.height=ph;const c=canvas.getContext('2d',{willReadFrequently:true});c.clearRect(0,0,pw,ph);c.drawImage(img,0,0,pw,ph);
+      let pixels;try{pixels=c.getImageData(0,0,pw,ph).data}catch(e){throw Error('This SVG references external artwork that cannot be safely read. Embed the artwork in the SVG and try again.')}
+      const mask=new Uint8Array(pw*ph);let filled=0;
+      for(let i=0;i<mask.length;i++)if(pixels[i*4+3]>24){mask[i]=1;filled++}
+      if(!filled)throw Error('No filled SVG shapes were found. SVG is imported as a 2D shape and extruded 2 mm for this preview.');
+      let edges=0;for(let y=0;y<ph;y++)for(let x=0;x<pw;x++)if(mask[y*pw+x])edges+=(x===0||!mask[y*pw+x-1]?1:0)+(x===pw-1||!mask[y*pw+x+1]?1:0)+(y===0||!mask[(y-1)*pw+x]?1:0)+(y===ph-1||!mask[(y+1)*pw+x]?1:0);
+      const triangles=4*filled+2*edges,raw=new Float32Array(triangles*9);let out=0;const dx=mmW/pw,dy=mmH/ph,z0=0,z1=2;
+      function tri(a,b,d){raw[out++]=a[0];raw[out++]=a[1];raw[out++]=a[2];raw[out++]=b[0];raw[out++]=b[1];raw[out++]=b[2];raw[out++]=d[0];raw[out++]=d[1];raw[out++]=d[2]}
+      function quad(a,b,d,e){tri(a,b,d);tri(a,d,e)}
+      for(let y=0;y<ph;y++)for(let x=0;x<pw;x++)if(mask[y*pw+x]){
+        const x0=-mmW/2+x*dx,x1=x0+dx,y0=mmH/2-y*dy,y1=y0-dy;
+        const tl=[x0,y0],tr=[x1,y0],br=[x1,y1],bl=[x0,y1];
+        quad([x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[x0,y0,z1]);
+        quad([x0,y1,z0],[x0,y0,z0],[x1,y0,z0],[x1,y1,z0]);
+        if(x===0||!mask[y*pw+x-1])quad([x0,y1,z0],[x0,y1,z1],[x0,y0,z1],[x0,y0,z0]);
+        if(x===pw-1||!mask[y*pw+x+1])quad([x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]);
+        if(y===0||!mask[(y-1)*pw+x])quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);
+        if(y===ph-1||!mask[(y+1)*pw+x])quad([x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1])
+      }
+      return meshFromRaw(raw,'Imported SVG · 2 mm extrusion')
+    }
+    async function parseModelFile(file){
+      const ext=(file.name.split('.').pop()||'').toLowerCase(),buffer=await file.arrayBuffer();
+      if(ext==='gcode')return {gcodeOnly:true,slicedPaths:await parseGcodeToolpath(new TextDecoder().decode(buffer)),name:file.name};
+      if(ext==='stl')return parseStl(buffer,false);
+      if(ext==='oltp')return parseStl(buffer,true);
+      if(ext==='obj')return parseObj(new TextDecoder().decode(buffer));
+      if(ext==='amf')return parseAmf(new TextDecoder().decode(buffer));
+      if(ext==='3mf')return await parse3mf(buffer);
+      if(ext==='step'||ext==='stp')return await parseStep(buffer);
+      if(ext==='svg')return await parseSvg(new TextDecoder().decode(buffer));
+      throw Error('Unsupported format. Choose sliced G-code, 3MF, STL, OLTP, STEP/STP, SVG, AMF, or OBJ.')
+    }
+    function showMessage(text,error=false){const m=$('#message');m.textContent=text;m.classList.toggle('error',error)}
+    async function setFile(file){
+      if(!file)return;
+      const loadId=(state.fileLoadId||0)+1;state.fileLoadId=loadId;arExport.loading=true;resetArExport();updateArExportControls();arExportStatus('Reading the model…');
+      showMessage('Reading '+file.name+'…');$('#saveCsv').disabled=true;$('#empty').style.display='grid';
+      function clearFailedLoad(message){
+        pauseTimelapse();state.mesh=null;state.slicedPaths=null;state.sliceCache=null;state.cache=null;state.simCursor=null;state.simPathCache=null;state.simTransition=null;
+        $('#fileName').textContent='Choose a 3D model file';$('#dimensions').textContent='—';$('#faceCount').textContent='—';$('#layerCount').textContent='—';
+        $('#saveCsv').disabled=true;$('#empty').style.display='grid';updatePlan();draw();updateArExportControls();showMessage(message,true)
+      }
+      let mesh;
+      try{
+        mesh=await parseModelFile(file)
+      }catch(e){if(state.fileLoadId!==loadId)return;arExport.loading=false;clearFailedLoad(e instanceof RangeError?'The browser ran out of memory while reading this model. There is no app file-size or triangle-count cap; available device memory is the practical limit.':(e.message||'Could not read this model file.'));return}
+      if(state.fileLoadId!==loadId)return;arExport.loading=false;
+      const gcodeOnly=!!mesh.gcodeOnly;
+      mesh.name=mesh.name&&mesh.name.startsWith('Imported')?file.name+' · '+mesh.name:file.name||mesh.name;
+      pauseTimelapse();state.mesh=gcodeOnly?null:mesh;state.slicedPaths=mesh.slicedPaths||null;state.bambuProfile=mesh.bambuProfile||null;state.sliceCache=null;state.cache=null;state.simCursor=null;state.simPathCache=null;state.simTransition=null;state.yaw=-.42;state.pitch=.22;state.distance=4.1;
+      if(state.slicedPaths){state.slicedPaths.name=file.name;if(state.slicedPaths.filamentColors?.[0]){bright.value=state.slicedPaths.filamentColors[0];setLabFromSwatch('bright',bright.value)}if(state.slicedPaths.filamentColors?.[1]){dark.value=state.slicedPaths.filamentColors[1];setLabFromSwatch('dark',dark.value)}if(state.slicedPaths.filamentNames?.[0])$('#brightName').value='T0 · '+state.slicedPaths.filamentNames[0].replace(/^['"]|['"]$/g,'');if(state.slicedPaths.filamentNames?.[1])$('#darkName').value='T1 · '+state.slicedPaths.filamentNames[1].replace(/^['"]|['"]$/g,'');const families=[...new Set((state.slicedPaths.filamentTypes||[]).map(v=>v.toUpperCase()))];if(families.length===1&&['PETG','PLA'].includes(families[0]))$('#materialFamily').value=families[0];if(state.slicedPaths.nozzle&&[.2,.4].some(v=>Math.abs(v-state.slicedPaths.nozzle)<.005))$('#nozzleDiameter').value=state.slicedPaths.nozzle.toFixed(1);if(state.slicedPaths.layerHeight)rebuildSlicerLayerOptions(+$('[id="nozzleDiameter"]').value,state.slicedPaths.layerHeight)}
+      if(state.bambuProfile)applyBambuProfile(state.bambuProfile);else{rebuildSlicerLayerOptions(+$('[id="nozzleDiameter"]').value,+slicerLayerHeight.value);updateProfileStatus()}if(state.autoMatch)applyAutoRatio();else updateUI(true);
+      const pathDims=state.slicedPaths?[(state.slicedPaths.bounds.maxX-state.slicedPaths.bounds.minX),(state.slicedPaths.bounds.maxY-state.slicedPaths.bounds.minY),(state.slicedPaths.bounds.maxZ-state.slicedPaths.bounds.minZ)]:null;
+      $('#fileName').textContent=mesh.name;$('#dimensions').textContent=gcodeOnly&&pathDims?pathDims.map(x=>x.toFixed(2)).join(' × ')+' mm · sliced path bounds':mesh.dims?mesh.dims.map(x=>x.toFixed(2)).join(' × ')+' mm':'—';$('#faceCount').textContent=gcodeOnly?state.slicedPaths.segmentCount.toLocaleString()+' extrusion segments':mesh.faces.toLocaleString();
+      $('#saveCsv').disabled=gcodeOnly||!!state.slicedPaths;$('#layerCount').textContent='…';$('#toolChanges').textContent='…';$('#planHint').textContent=state.slicedPaths?'Reading actual layer and tool allocation…':'Drawing the model and calculating virtual layers…';
+      if(gcodeOnly){$('#empty').innerHTML='<div><b>Sliced G-code loaded</b><span>The viewer shows actual support-free T0/T1 extrusion paths.</span></div>';$('#empty').style.display='none'}else{$('#empty').innerHTML='<div><b>Your 3D model will appear here</b><span>Choose a supported model file to preview the shade gradient.</span></div>';$('#empty').style.display='none'}
+      const ext=(file.name.split('.').pop()||'').toUpperCase(),detail=ext==='SVG'?' SVG was rasterized and extruded 2 mm for preview.':ext==='OBJ'?' OBJ dimensions are assumed to be in millimeters.':'';
+      updateArExportControls();
+      if(gcodeOnly){updatePlan();draw();showMessage(file.name+' loaded. The viewer, layer table and timelapse use actual T0/T1 extrusion paths. Import a 3D mesh to save a shaded GLB or USDZ copy.');return}
+      try{renderMesh(canvas,ctx);showMessage(file.name+' loaded. Drawing the model…'+detail)}
+      catch(e){showMessage(file.name+' was read, but the model viewer could not draw it: '+(e.message||'rendering error.'),true)}
+      requestAnimationFrame(()=>setTimeout(()=>{
+        if(state.mesh!==mesh)return;
+        try{updatePlan();draw();showMessage(file.name+' loaded. The shade preview and support-free virtual layer view are ready.'+detail)}
+        catch(e){showMessage(file.name+' was read, but preview drawing failed: '+(e.message||'rendering error.'),true)}
+      },40))
+    }
+    function gradientDarkShare(p){const incPct=+incisal.value,cerPct=+cervical.value,power=+curve.value/100,incHigh=$('input[name="incisalSide"]:checked').value==='high',q=Math.pow(Math.max(0,Math.min(1,p)),power);return incHigh?cerPct+(incPct-cerPct)*q:incPct+(cerPct-incPct)*q}
+    function layerCenter(h,i,step){return i*step+Math.min(step,h-i*step)/2}
+    function makeLayerSchedule(h,total,step){
+      const mixes=new Array(total);
+      for(let i=0;i<total;i++){
+        const target=gradientDarkShare(layerCenter(h,i,step)/h);
+        mixes[i]=target
+      }
+      return {mixes}
+    }
+    function buildLayerSchedule(h,total,step){
+      const plan=makeLayerSchedule(h,total,step);
+      state.layerMix=plan.mixes;
+      return plan
+    }
+    function rebuildSlicerLayerOptions(nozzle=+$('[id="nozzleDiameter"]').value,preferred=+slicerLayerHeight.value){
+      const fine=nozzle<.3,defaults=fine?[.06,.08,.10,.12,.14]:[.08,.10,.12,.14,.16,.18,.20,.22,.24,.26,.28],p=state.bambuProfile,profileMatches=p&&p.nozzle&&Math.abs(p.nozzle-nozzle)<.005;
+      const min=profileMatches&&p.minLayerHeight!=null?p.minLayerHeight:(fine ? .06 : .08),max=profileMatches&&p.maxLayerHeight!=null?p.maxLayerHeight:(fine ? .14 : .28);
+      let choices=defaults.filter(v=>v>=min-.001&&v<=max+.001);
+      if(Number.isFinite(preferred)&&preferred>=min-.001&&preferred<=max+.001&&!choices.some(v=>Math.abs(v-preferred)<.001))choices.push(preferred);
+      if(!choices.length)choices=[fine ? .08 : .14];choices.sort((a,b)=>a-b);
+      const select=slicerLayerHeight,old=Number.isFinite(preferred)?preferred:(fine ? .08 : .14);select.replaceChildren(...choices.map(v=>{const option=document.createElement('option');option.value=v.toFixed(2);option.textContent=v.toFixed(2)+' mm';return option}));
+      select.value=choices.reduce((best,v)=>Math.abs(v-old)<Math.abs(best-old)?v:best,choices[0]).toFixed(2);
+      const first=$('#firstLayerHeight');first.max=fine?'.20':'.32';if(+first.value>+first.max)first.value=first.max
+    }
+    function updateProfileStatus(){
+      const p=state.bambuProfile,status=$('#profileStatus'),nozzle=+$('[id="nozzleDiameter"]').value,material=$('#materialFamily').value,layer=+slicerLayerHeight.value,support=$('#supportMode').value,slots=p?Math.max(p.materialTypes.length,p.colors.length,p.presets.length):0,angle=+$('#supportAngle').value,bedOnly=$('#supportBedOnly').checked;
+      const supportLabel=support==='off'?'supports off':`${support==='tree(auto)'?'Tree(auto)':'Normal(auto)'} supports · ${angle||0}° · ${bedOnly?'build plate only':'all supported regions'}`,parts=[`X1C / AMS · ${nozzle.toFixed(1)} mm nozzle · ${material} · ${layer.toFixed(2)} mm slicer layers · ${supportLabel}`];let warning=false;
+      if(p){
+        if(p.process)parts.push(`process: ${p.process}`);
+        if(p.nozzle&&Math.abs(p.nozzle-nozzle)>.005){warning=true;parts.push(`Imported project uses a ${p.nozzle.toFixed(1)} mm nozzle; selected nozzle differs, so choose a matching Bambu Studio profile before slicing.`)}
+        if(p.firstLayerHeight!=null)parts.push(`imported first layer ${p.firstLayerHeight.toFixed(2)} mm`);
+        const importedFamilies=[...new Set(p.materialTypes.map(v=>v.toUpperCase()))];if(importedFamilies.length===1&&importedFamilies[0]!==material){warning=true;parts.push(`imported project material is ${importedFamilies[0]}; selected family differs`)}else if(importedFamilies.length>1){warning=true;parts.push('imported project contains multiple material families; verify AMS compatibility')}
+        if(p.gcodeIncluded){parts.push(`embedded G-code: ${p.gcodeLayerCount} layers, ${p.gcodeToolCount} tools, ${p.gcodeSwitches} T0/T1 changes`)}
+        else if(p.sequenceLength>0)parts.push(`project contains ${p.sequenceLength} filament-sequence entries; no embedded G-code to verify`);
+        else if(slots>1){warning=true;const assignments=p.objectExtruders.length?` Object extruder assignment(s): ${p.objectExtruders.join(', ')}.`:'';parts.push(`${slots} filament profiles/colors are saved, but this file has no sliced G-code or per-layer filament sequence to confirm AMS changes.${assignments}`)}
+        else parts.push('single-filament project profile; no layerwise AMS sequence found');
+      }
+      status.textContent=parts.join(' · ');status.classList.toggle('warning',warning)
+    }
+    function applyBambuProfile(p){
+      if(!p)return;state.bambuProfile=p;
+      if(p.nozzle&&[.2,.4].some(v=>Math.abs(v-p.nozzle)<.005))$('#nozzleDiameter').value=p.nozzle.toFixed(1);
+      const families=[...new Set(p.materialTypes.map(v=>v.toUpperCase()))];if(families.length===1&&['PETG','PLA'].includes(families[0]))$('#materialFamily').value=families[0];
+      if(p.process)$('#processPreset').value=p.process;
+      const presetHeight=p.layerHeight;
+      rebuildSlicerLayerOptions(+$('[id="nozzleDiameter"]').value,presetHeight);
+      if(p.firstLayerHeight!=null)$('#firstLayerHeight').value=p.firstLayerHeight.toFixed(2);
+      const supportMode=p.supportEnabled?(p.supportType.toLowerCase().includes('tree')?'tree(auto)':p.supportType.toLowerCase().includes('normal')?'normal(auto)':'off'):'off';$('#supportMode').value=supportMode;
+      if(p.supportAngle!=null)$('#supportAngle').value=p.supportAngle;
+      $('#supportBedOnly').checked=!!p.supportBedOnly;
+      const colorValue=value=>{let s=String(value||'').trim();if(/^#[0-9a-f]{8}$/i.test(s))s=s.slice(0,7);return /^#[0-9a-f]{6}$/i.test(s)?s.toUpperCase():null},colors=p.colors.map(colorValue).filter(Boolean);
+      if(colors.length){bright.value=colors[0];setLabFromSwatch('bright',bright.value);if(colors.length>1){dark.value=colors[1];setLabFromSwatch('dark',dark.value)}}
+      const presets=p.presets;if(presets[0])$('#brightName').value='Bright / Incisal · '+presets[0].replace(/\s*@.*$/,'');if(presets[1])$('#darkName').value='Dark / Cervical · '+presets[1].replace(/\s*@.*$/,'');
+      updateProfileStatus()
+    }
+    function updatePlan(){if(state.slicedPaths){const n=state.slicedPaths.layers.length,h=state.slicedPaths.bounds.maxZ-state.slicedPaths.bounds.minZ;$('#layerCount').textContent=n.toLocaleString();$('#planHint').textContent=`${n.toLocaleString()} actual sliced layers · ${state.slicedPaths.segmentCount.toLocaleString()} support-free extrusion segments`;updateStack();return}if(!state.mesh){$('#layerCount').textContent='—';$('#planHint').textContent='Load a model to calculate its layer count.';updateStack();return}let h=state.mesh.dims[+axis.value],step=+layerHeight.value,n=Math.max(1,Math.ceil(h/step));$('#layerCount').textContent=n.toLocaleString();$('#planHint').textContent=`${n.toLocaleString()} virtual layers · ${h.toFixed(2)} mm on selected axis`;updateStack()}
+    function paintActiveRow(index,targetDarkPct,layerNo,z,redraw=true){
+      state.activeRow=index;
+      state.activeLayerNo=layerNo;
+      const t0=100-targetDarkPct,color=mixColor(targetDarkPct),textColor=mixTextColor(targetDarkPct);
+      if(state.slicedPaths){
+        const layer=state.slicedPaths.layers[Math.max(0,Math.min(state.slicedPaths.layers.length-1,layerNo-1))],sum=layer.extrusion[0]+layer.extrusion[1],count=layer.segments.length;
+        $('#activeLayerLabel').textContent='Layer '+layerNo+' · Z '+z.toFixed(3)+' mm · ACTUAL SLICE';
+        $('#activeLayerShares').textContent='T0 '+t0.toFixed(1)+'% / T1 '+targetDarkPct.toFixed(1)+'% of '+sum.toFixed(3)+' mm filament extrusion · '+count.toLocaleString()+' path segments';
+        $('#activeLayerSegments').innerHTML='<div class="active-assignment" style="background:'+color+';color:'+textColor+'">ACTUAL T0 / T1 TOOL ALLOCATION</div><div class="active-mix-track" aria-label="Actual sliced extrusion share T0 '+t0.toFixed(1)+' percent and T1 '+targetDarkPct.toFixed(1)+' percent"><i style="width:'+t0+'%;background:'+bright.value+'"></i><i style="width:'+targetDarkPct+'%;background:'+dark.value+'"></i></div>'
+      }else{
+        $('#activeLayerLabel').textContent='Layer '+layerNo+' · Z '+z.toFixed(2)+' mm · LINEAR SHADE BLEND';
+        $('#activeLayerShares').textContent='Target T0 '+t0.toFixed(1)+'% / T1 '+targetDarkPct.toFixed(1)+'% · idealized layer ratio';
+        $('#activeLayerSegments').innerHTML='<div class="active-assignment" style="background:'+color+';color:'+textColor+'">BLEND · T0 '+t0.toFixed(1)+'% / T1 '+targetDarkPct.toFixed(1)+'%</div><div class="active-mix-track" aria-label="Target blend T0 '+t0.toFixed(1)+' percent and T1 '+targetDarkPct.toFixed(1)+' percent"><i style="width:'+t0+'%;background:'+bright.value+'"></i><i style="width:'+targetDarkPct+'%;background:'+dark.value+'"></i></div>'
+      }
+      if(redraw)schedule()
+    }
+    function simLayerCount(){return state.slicedPaths?state.slicedPaths.layers.length:Math.max(1,state.layerMix.length||240)}
+    function simLayerDarkShare(index){
+      if(!state.slicedPaths)return state.layerMix[index]||0;
+      const layer=state.slicedPaths.layers[Math.max(0,Math.min(state.slicedPaths.layers.length-1,index))],total=layer.extrusion[0]+layer.extrusion[1];
+      return total>0?100*layer.extrusion[1]/total:0
+    }
+    function updateGcodeStack(){
+      const paths=state.slicedPaths,layers=paths.layers,total=layers.length,host=$('#stackRows'),incHigh=$('input[name="incisalSide"]:checked').value==='high';
+      state.simCursor=state.simCursor===null?total:Math.max(0,Math.min(total,state.simCursor));
+      $('#toolChanges').textContent=paths.toolChanges+' actual T0/T1 change'+(paths.toolChanges===1?'':'s');
+      $('#lightLegend').textContent='T0 · '+($('#brightName').value||'Bright filament');$('#darkLegend').textContent='T1 · '+($('#darkName').value||'Dark filament');
+      $('#lightSwatch').style.setProperty('--swatch-light',bright.value);$('#darkSwatch').style.setProperty('--swatch-dark',dark.value);
+      $('#layerBadge').textContent='ACTUAL BAMBU G-CODE · '+total+' SLICED LAYERS';
+      $('#previewHeading').textContent='X1C / AMS actual sliced-path simulation · supports hidden';fdmCanvas.setAttribute('aria-label','Layer-by-layer dual-tool simulation reconstructed from actual support-free G-code paths');canvas.setAttribute('aria-label',state.mesh?'Imported mesh shade preview; actual sliced paths appear in the layer simulation below':'3D preview of actual support-free T0/T1 extrusion paths from sliced G-code');
+      $('#fdmLayerSummary').textContent=(state.mesh?state.mesh.name:state.slicedPaths.name||'Sliced crown')+' · '+total+' actual layers';
+      $('#fdmShapeMeta').textContent=paths.segmentCount.toLocaleString()+' extrusion paths · support, purge and prime tower hidden';
+      const zHeight=paths.bounds.maxZ-paths.bounds.minZ;
+      $('#stackModelInfo').textContent='Bambu sliced paths · '+zHeight.toFixed(2)+' mm build height · actual T0/T1 allocation';
+      $('#stackCount').textContent='All '+total.toLocaleString()+' G-code layers';
+      $('.stack-head').innerHTML='<span>Actual layer · Z</span><span>Sliced-path material</span><span>Extrusion share T0 / T1</span>';
+      $('#stackDisclaimer').textContent='Layer ratios and tool colors come from actual positive extrusion moves in the sliced G-code. G0/G1 and G2/G3 paths are reconstructed; support, purge, brim, raft and prime-tower moves are hidden. The viewer and mobile AR use this support-free geometry. The dual-tool frame is schematic; this display does not control the printer or imply physical filament mixing inside the nozzle.';
+      $('#timelapseNote').textContent='The animation rebuilds the actual printable G-code paths layer by layer. It excludes support and purge geometry; T0 and T1 remain separate tool colors, not a physical in-nozzle blend.';
+      let html='';
+      for(let j=0;j<total;j++){
+        const index=incHigh?total-1-j:j,layer=layers[index],t1=simLayerDarkShare(index),t0=100-t1,color=mixColor(t1),textColor=mixTextColor(t1),label=t1<.05?'T0 · BRIGHT':t1>99.95?'T1 · DARK':'T0 + T1 · SLICED PATHS';
+        const z=(layer.z||paths.bounds.minZ).toFixed(3),aria='Actual G-code layer '+(index+1)+', Z '+z+' mm, extrusion share T0 '+t0.toFixed(1)+' percent and T1 '+t1.toFixed(1)+' percent';
+        html+='<button type="button" class="stack-row'+(j===state.activeRow?' active':'')+'" data-row="'+j+'" data-target="'+t1+'" data-layer="'+(index+1)+'" data-z="'+z+'" role="listitem" aria-label="'+aria+'"><span class="layer-select">L'+String(index+1).padStart(4,'0')+' · '+z+'</span><span class="layer-band" style="background:'+color+';color:'+textColor+'">'+label+'</span><span class="stack-mix-cell"><span class="stack-mix" aria-hidden="true"><i style="width:'+t0+'%;background:'+bright.value+'"></i><i style="width:'+t1+'%;background:'+dark.value+'"></i></span><span class="stack-ratio">'+t0.toFixed(0)+' / '+t1.toFixed(0)+'</span></span></button>'
+      }
+      host.innerHTML=html;
+      [...host.querySelectorAll('.stack-row')].forEach(btn=>btn.addEventListener('click',()=>{pauseTimelapse();const index=+btn.dataset.layer-1;state.simCursor=Math.max(0,Math.min(total,index+.5));selectSimulationLayerIndex(index);syncSimUI();drawFdmPreview()}));
+      selectSimulationLayerIndex(Math.min(total-1,Math.floor(state.simCursor)));syncSimUI()
+    }
+    function updateStack(){
+      const host=$('#stackRows');
+      if(!host)return;
+      if(state.slicedPaths){updateGcodeStack();return}
+      const step=+layerHeight.value,h=state.mesh?state.mesh.dims[2]:12;
+      $('#previewHeading').textContent='X1C / AMS shade-mix simulation · virtual layers';fdmCanvas.setAttribute('aria-label','Illustrative X1C shade-mix preview showing a crown building in virtual layers');canvas.setAttribute('aria-label',state.mesh?'3D model smooth shade gradient preview':'Generated tooth form shade-preview canvas');
+      const total=Math.max(1,Math.ceil(h/step)),rows=total;
+      const incHigh=$('input[name="incisalSide"]:checked').value==='high';
+      buildLayerSchedule(h,total,step);
+      state.simCursor=state.simCursor===null?total:Math.max(0,Math.min(total,state.simCursor));
+      if(state.mesh)buildSliceContours(state.mesh,h,step,total);
+      const darkLow=Math.min(...state.layerMix),darkHigh=Math.max(...state.layerMix);$('#toolChanges').textContent='T1 '+darkLow.toFixed(0)+'–'+darkHigh.toFixed(0)+'%';
+      $('#lightLegend').textContent='T0 · '+($('#brightName').value||'Bright filament');
+      $('#darkLegend').textContent='T1 · '+($('#darkName').value||'Dark filament');
+      $('#lightSwatch').style.setProperty('--swatch-light',bright.value);
+      $('#darkSwatch').style.setProperty('--swatch-dark',dark.value);
+      $('#layerBadge').textContent='Ø'+(+$('[id="nozzleDiameter"]').value).toFixed(1)+' MM NOZZLE · '+step.toFixed(2)+' MM VIRTUAL LAYERS';
+      $('#fdmLayerSummary').textContent=state.mesh
+        ?state.mesh.name+' · '+h.toFixed(2)+' mm · '+total.toLocaleString()+' virtual layers'
+        :'12.0 mm virtual crown · '+total.toLocaleString()+' virtual layers · '+step.toFixed(2)+' mm each';
+      $('#fdmShapeMeta').textContent=state.mesh
+        ?'Model Z contours · supports and rafts omitted'
+        :'Generated tooth form · no support or raft geometry';
+      $('#stackModelInfo').textContent=state.mesh
+        ?'Imported model · Z height '+h.toFixed(2)+' mm · '+step.toFixed(2)+' mm virtual layers'
+        :'Virtual crown · 12.0 mm height · '+step.toFixed(2)+' mm virtual layers';
+      $('#stackCount').textContent='All '+total.toLocaleString()+' layers';
+      $('#stackDisclaimer').textContent=state.mesh
+        ?'The lower model is drawn from horizontal Z contours extracted from the imported model; triangle mesh faces, supports, and rafts are not shown. Every virtual layer is colored by its linearly interpolated T0/T1 target ratio, so a low dark share appears as a continuous blend instead of a full-layer dark stripe. This idealized shade preview is not a per-path mix schedule or machine-ready G-code; actual X1C output needs both filaments distributed across sliced toolpaths. The current plan assumes Z is the build direction.'
+        :'The lower model is a generated 12 mm tooth form until a model is loaded. Its virtual bands use a linearly interpolated T0/T1 target ratio instead of assigning an entire layer to one color. Actual X1C output needs both filaments distributed across sliced toolpaths.';
+      $('#timelapseNote').textContent='Illustrative browser animation of the linearly allocated shade target. It removes isolated full-layer color spikes; this virtual plan is not sliced toolpath output or a claim of physical filament mixing.';
+      let html='';
+      for(let j=0;j<rows;j++){
+        const layerNo=incHigh?total-j:j+1,li=layerNo-1,z=layerCenter(h,li,step);
+        const target=state.layerMix[li],color=mixColor(target),textColor=mixTextColor(target),label='BLEND · '+(100-target).toFixed(0)+' / '+target.toFixed(0);
+        const t0=100-target;
+        const aria='Layer '+layerNo+', Z '+z.toFixed(3)+' mm, idealized blend T0 '+t0.toFixed(1)+' percent and T1 '+target.toFixed(1)+' percent';
+        html+='<button type="button" class="stack-row'+(j===state.activeRow?' active':'')+'" data-row="'+j+'" data-target="'+target+'" data-layer="'+layerNo+'" data-z="'+z+'" role="listitem" aria-label="'+aria+'"><span class="layer-select">L'+String(layerNo).padStart(4,'0')+' · '+z.toFixed(3)+'</span><span class="layer-band" style="background:'+color+';color:'+textColor+'">'+label+'</span><span class="stack-mix-cell"><span class="stack-mix" aria-hidden="true"><i style="width:'+t0+'%;background:'+bright.value+'"></i><i style="width:'+target+'%;background:'+dark.value+'"></i></span><span class="stack-ratio">'+t0.toFixed(0)+' / '+target.toFixed(0)+'</span></span></button>'
+      }
+      host.innerHTML=html;
+      const buttons=[...host.querySelectorAll('.stack-row')];
+      buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{
+        pauseTimelapse();state.simCursor=Math.max(0,Math.min(total,+btn.dataset.layer-.4));state.simTransition=null;
+        selectSimulationLayerIndex(+btn.dataset.layer-1);syncSimUI();drawFdmPreview()
+      }));
+      selectSimulationLayerIndex(Math.min(total-1,Math.floor(state.simCursor)));syncSimUI()
+    }
+    function selectSimulationLayerIndex(layerIndex){
+      const total=simLayerCount(),index=Math.max(0,Math.min(total-1,layerIndex)),incHigh=$('input[name="incisalSide"]:checked').value==='high',rowIndex=incHigh?total-1-index:index,buttons=$$('#stackRows .stack-row'),btn=buttons[rowIndex];
+      buttons.forEach(x=>x.classList.remove('active'));
+      if(!btn)return;
+      btn.classList.add('active');paintActiveRow(rowIndex,+btn.dataset.target,+btn.dataset.layer,+btn.dataset.z,false)
+    }
+    function syncSimUI(){
+      const total=simLayerCount(),cursor=Math.max(0,Math.min(total,state.simCursor===null?total:state.simCursor)),index=Math.min(total-1,Math.floor(cursor)),darkPct=simLayerDarkShare(index),t0=100-darkPct,t1=darkPct,layerLabel=cursor<=0?'0 / '+total+' layers · READY':'L'+Math.min(total,Math.floor(cursor)+1)+' / '+total+' · '+(cursor>=total?'COMPLETE':state.simPlaying?'BUILDING':'PAUSED');
+      $('#simLayerReadout').textContent=layerLabel;$('#simToolReadout').textContent=(state.slicedPaths?'ACTUAL EXTRUSION':'TARGET BLEND')+' · T0 '+t0.toFixed(0)+'% / T1 '+t1.toFixed(0)+'%';$('#simSwapReadout').textContent=state.slicedPaths?'Actual sliced toolpath sequence':'Linear ratio · smooth color';$('#simPlay').textContent=state.simPlaying?'Ⅱ Pause':'▶ Play timelapse';$('#simScrub').value=String(Math.round(cursor/total*1000));
+    }
+    function pauseTimelapse(){state.simPlaying=false;if(state.simRaf)cancelAnimationFrame(state.simRaf);state.simRaf=0;syncSimUI()}
+    function runTimelapseFrame(timestamp){
+      if(!state.simPlaying)return;
+      const total=simLayerCount(),previous=Math.max(0,Math.min(total,state.simCursor===null?total:state.simCursor));
+      if(!state.simLastFrame)state.simLastFrame=timestamp;
+      const delta=Math.min(.12,Math.max(0,(timestamp-state.simLastFrame)/1000));state.simLastFrame=timestamp;
+      const next=Math.min(total,previous+delta*state.simRate),beforeIndex=Math.min(total-1,Math.floor(previous)),afterIndex=Math.min(total-1,Math.floor(next));
+      state.simTransition=null;state.simCursor=next;
+      if(afterIndex!==beforeIndex)selectSimulationLayerIndex(afterIndex);
+      if(state.simTransition&&timestamp-state.simTransition.start>state.simTransition.duration)state.simTransition=null;
+      syncSimUI();drawFdmPreview();
+      if(next>=total){state.simPlaying=false;state.simRaf=0;syncSimUI();drawFdmPreview();return}
+      state.simRaf=requestAnimationFrame(runTimelapseFrame)
+    }
+    function startTimelapse(){
+      if(state.simPlaying){pauseTimelapse();drawFdmPreview();return}
+      const total=simLayerCount();if(state.simCursor===null||state.simCursor>=total){state.simCursor=0;state.simTransition=null;selectSimulationLayerIndex(0)}
+      state.simPlaying=true;state.simLastFrame=0;syncSimUI();drawFdmPreview();state.simRaf=requestAnimationFrame(runTimelapseFrame)
+    }
+    function resetTimelapse(){pauseTimelapse();state.simCursor=0;state.simTransition=null;state.simPathCache=null;selectSimulationLayerIndex(0);syncSimUI();drawFdmPreview()}
+    function schedule(){if(state.raf)return;state.raf=requestAnimationFrame(()=>{state.raf=0;draw()})}
+    function projectedCache(w,h){const m=state.mesh;if(!m)return null;if(state.cache&&state.cache.yaw===state.yaw&&state.cache.pitch===state.pitch)return state.cache;const count=m.faces,rot=new Float32Array(m.pos.length),dep=new Float32Array(count),order=Array.from({length:count},(_,i)=>i),cx=Math.cos(state.pitch),sx=Math.sin(state.pitch),cy=Math.cos(state.yaw),sy=Math.sin(state.yaw);for(let i=0;i<m.pos.length;i+=3){const x=m.pos[i],y=m.pos[i+1],z=m.pos[i+2],yy=y*cx-z*sx,zz=y*sx+z*cx;rot[i]=x*cy+zz*sy;rot[i+1]=yy;rot[i+2]=-x*sy+zz*cy}for(let f=0;f<count;f++){let i=f*9;dep[f]=(rot[i+2]+rot[i+5]+rot[i+8])/3}order.sort((a,b)=>dep[a]-dep[b]);state.cache={yaw:state.yaw,pitch:state.pitch,rot,order};return state.cache}
+    function renderMesh(target,context){
+      const dpr=Math.min(2,window.devicePixelRatio||1),w=target.clientWidth,h=target.clientHeight;
+      if(!w||!h)return;
+      const bw=Math.max(1,Math.floor(w*dpr)),bh=Math.max(1,Math.floor(h*dpr));
+      if(target.width!==bw||target.height!==bh){target.width=bw;target.height=bh}
+      context.setTransform(dpr,0,0,dpr,0,0);context.clearRect(0,0,w,h);
+      if(!state.mesh)return;
+      const m=state.mesh,rot=projectedCache(w,h).rot,order=state.cache.order,fx=1.32*Math.min(w,h),cam=state.distance,ax=+axis.value,axisDim=m.dims[ax]||1,lo=-axisDim/2,span=axisDim||1,lx=-.35,ly=.72,lz=.82;
+      for(let o=0;o<order.length;o++){
+        const f=order[o],i=f*9,z0=rot[i+2],z1=rot[i+5],z2=rot[i+8],s0=fx/(cam-z0),s1=fx/(cam-z1),s2=fx/(cam-z2);
+        const x0=w/2+rot[i]*s0,y0=h/2-rot[i+1]*s0,x1=w/2+rot[i+3]*s1,y1=h/2-rot[i+4]*s1,x2=w/2+rot[i+6]*s2,y2=h/2-rot[i+7]*s2;
+        if(!Number.isFinite(x0+x1+x2+y0+y1+y2))continue;
+        const p0=Math.max(0,Math.min(1,(m.pos[i+ax]+m.pos[i+3+ax]+m.pos[i+6+ax])/3-lo*m.scale)/(span*m.scale));
+        const ci=mixIndex(gradientDarkShare(p0));
+        let nx=m.norm[i]+m.norm[i+3]+m.norm[i+6],ny=m.norm[i+1]+m.norm[i+4]+m.norm[i+7],nz=m.norm[i+2]+m.norm[i+5]+m.norm[i+8],nlen=Math.hypot(nx,ny,nz)||1;
+        nx/=nlen;ny/=nlen;nz/=nlen;
+        const yy=ny*Math.cos(state.pitch)-nz*Math.sin(state.pitch),zz=ny*Math.sin(state.pitch)+nz*Math.cos(state.pitch),rx=nx*Math.cos(state.yaw)+zz*Math.sin(state.yaw),rz=-nx*Math.sin(state.yaw)+zz*Math.cos(state.yaw),light=Math.abs(rx*lx+yy*ly+rz*lz),li=Math.max(0,Math.min(11,Math.round((.38+.76*light-.42)*10)));
+        context.fillStyle=state.litPalette[ci][li];context.beginPath();context.moveTo(x0,y0);context.lineTo(x1,y1);context.lineTo(x2,y2);context.closePath();context.fill()
+      }
+    }
+    function draw(){if(state.slicedPaths&&!state.mesh)drawGcodeModelPreview();else renderMesh(canvas,ctx);drawTopCalibration();drawFdmPreview()}
+    function drawGcodeModelPreview(){
+      const dpr=Math.min(2,window.devicePixelRatio||1),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||!state.slicedPaths)return;
+      const bw=Math.max(1,Math.floor(w*dpr)),bh=Math.max(1,Math.floor(h*dpr));if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#4a4647');bg.addColorStop(1,'#242223');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+      const paths=state.slicedPaths,b=paths.bounds,cx0=(b.minX+b.maxX)/2,cy0=(b.minY+b.maxY)/2,z0=b.minZ,span=Math.max(b.maxX-b.minX,b.maxY-b.minY,b.maxZ-b.minZ,1),ppmm=Math.min(w,h)*.67/span*Math.max(.55,Math.min(1.7,4.1/state.distance)),yaw=state.yaw,pitch=Math.max(-1.2,Math.min(1.2,state.pitch)),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),camera=span*3.4,fx=ppmm*camera;
+      const project=(x,y,z)=>{const rx=(x-cx0)*cy-(y-cy0)*sy,depth=(x-cx0)*sy+(y-cy0)*cy,vertical=depth*sp-(z-z0)*cp,perspective=camera/Math.max(camera*.55,camera-depth*cp-(z-z0)*sp);return [w/2+rx*fx/camera*perspective,h*.55+vertical*fx/camera*perspective]};
+      const ordered=[];for(const layer of paths.layers)for(const segment of layer.segments){const mx=(segment.x0+segment.x1)/2,my=(segment.y0+segment.y1)/2,mz=(segment.z0+segment.z1)/2,depth=(mx-cx0)*sy+(my-cy0)*cy;ordered.push({segment,depth})}ordered.sort((a,b)=>a.depth-b.depth);
+      ctx.lineCap='round';ctx.lineJoin='round';for(const item of ordered){const s=item.segment,a=project(s.x0,s.y0,s.z0),b=project(s.x1,s.y1,s.z1);if(!Number.isFinite(a[0]+a[1]+b[0]+b[1]))continue;ctx.strokeStyle=s.tool===0?bright.value:dark.value;ctx.lineWidth=Math.max(.65,Math.min(8,s.width*ppmm*.55));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+      state.gcodeTopView={ppmm,cy,sy,cp,sp};
+      ctx.fillStyle='rgba(25,22,23,.82)';ctx.fillRect(12,12,Math.min(300,w-24),25);ctx.fillStyle='#fff';ctx.font='bold 11px Times New Roman';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('ACTUAL SLICED PATHS · T0 / T1 · SUPPORTS HIDDEN',20,24.5)
+    }
+    function niceScaleLength(maxMm){if(!(maxMm>0))return 0;const p=Math.pow(10,Math.floor(Math.log10(maxMm))),n=maxMm/p;return (n>=8?5:n>=3.5?2:n>=1.5?1:0.5)*p}
+    function drawViewCalibration(context,w,h,axes,pxPerMm){
+      const axX=w-60,axY=70,axisLen=27;
+      context.save();context.fillStyle='rgba(25,22,23,.78)';context.fillRect(w-105,12,92,94);
+      context.font='bold 11px Times New Roman';context.textAlign='left';context.textBaseline='middle';
+      const axisColors={x:'#fa746f',y:'#6fda9a',z:'#70c5ff'},axisLabels={x:'X',y:'Y',z:'Z'};
+      context.lineCap='round';context.lineWidth=2;
+      for(const key of ['x','y','z']){
+        const v=axes[key],len=Math.hypot(v[0],v[1])||1,dx=v[0]/len*axisLen,dy=v[1]/len*axisLen;
+        context.strokeStyle=axisColors[key];context.fillStyle=axisColors[key];context.beginPath();context.moveTo(axX,axY);context.lineTo(axX+dx,axY+dy);context.stroke();
+        const a=Math.atan2(dy,dx);context.beginPath();context.moveTo(axX+dx,axY+dy);context.lineTo(axX+dx-6*Math.cos(a-.45),axY+dy-6*Math.sin(a-.45));context.lineTo(axX+dx-6*Math.cos(a+.45),axY+dy-6*Math.sin(a+.45));context.closePath();context.fill();context.fillText(axisLabels[key],axX+dx+(dx>=0?4:-12),axY+dy+(dy<0?-5:5))
+      }
+      context.fillStyle='rgba(255,255,255,.82)';context.font='10px Times New Roman';context.fillText('X / Y / Z',w-95,97);
+      if(pxPerMm>0&&Number.isFinite(pxPerMm)){
+        const usable=74,mm=niceScaleLength(usable/pxPerMm),bar=Math.max(1,Math.min(usable,mm*pxPerMm)),sx=w-18-bar,sy=h-26;
+        context.fillStyle='rgba(25,22,23,.84)';context.fillRect(sx-9,sy-17,bar+18,31);context.strokeStyle='#fff';context.fillStyle='#fff';context.lineWidth=2;context.beginPath();context.moveTo(sx,sy);context.lineTo(sx+bar,sy);context.moveTo(sx,sy-4);context.lineTo(sx,sy+4);context.moveTo(sx+bar,sy-4);context.lineTo(sx+bar,sy+4);context.stroke();context.font='10px Times New Roman';context.textAlign='center';context.textBaseline='bottom';context.fillText(mm+' mm',sx+bar/2,sy-4)
+      }
+      context.restore()
+    }
+    function drawTopCalibration(){
+      const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+      if(!state.mesh&&state.slicedPaths){const v=state.gcodeTopView||{},cy=v.cy??Math.cos(state.yaw),sy=v.sy??Math.sin(state.yaw),cp=v.cp??Math.cos(state.pitch),sp=v.sp??Math.sin(state.pitch);drawViewCalibration(ctx,w,h,{x:[cy,-sy*sp],y:[-sy,-cy*sp],z:[0,-cp]},v.ppmm||0);return}
+      if(!state.mesh){drawViewCalibration(ctx,w,h,{x:[1,0],y:[0,-1],z:[.7,-.7]},0);return}
+      const cy=Math.cos(state.yaw),sy=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch),fx=1.32*Math.min(w,h),pxPerMm=fx/state.distance*state.mesh.scale*Math.max(Math.abs(cy),Math.abs(sy*sp));
+      drawViewCalibration(ctx,w,h,{x:[cy,0],y:[sy*sp,-cp],z:[sy*cp,sp]},pxPerMm)
+    }
+    function drawLowerCalibration(project,w,h,pxPerMm){
+      const cy=Math.cos(state.fdmYaw),sy=Math.sin(state.fdmYaw),cp=Math.cos(Math.max(-.5,Math.min(.8,state.fdmPitch)));
+      drawViewCalibration(fdmCtx,w,h,{x:[cy-.42*sy,-.25*sy],y:[-sy-.42*cy,-.25*cy],z:[0,-cp]},pxPerMm)
+    }
+    function drawFdmPreview(){
+      const dpr=Math.min(2,window.devicePixelRatio||1),w=fdmCanvas.clientWidth,h=fdmCanvas.clientHeight;
+      if(!w||!h)return;
+      const bw=Math.max(1,Math.floor(w*dpr)),bh=Math.max(1,Math.floor(h*dpr));
+      if(fdmCanvas.width!==bw||fdmCanvas.height!==bh){fdmCanvas.width=bw;fdmCanvas.height=bh}
+      fdmCtx.setTransform(dpr,0,0,dpr,0,0);fdmCtx.clearRect(0,0,w,h);
+      const bg=fdmCtx.createLinearGradient(0,0,0,h);
+      bg.addColorStop(0,'#4a4647');bg.addColorStop(1,'#242223');
+      fdmCtx.fillStyle=bg;fdmCtx.fillRect(0,0,w,h);
+      if(state.slicedPaths)drawGcodeLayerPreview(w,h);else if(state.mesh)drawStlLayerPreview(w,h);else drawParametricPreview(w,h)
+    }
+    function drawGcodeLayerPreview(w,h){
+      const paths=state.slicedPaths;if(!paths)return;const b=paths.bounds,minX=b.minX,maxX=b.maxX,minY=b.minY,maxY=b.maxY,minZ=b.minZ,maxZ=b.maxZ,width=Math.max(.1,maxX-minX),depth=Math.max(.1,maxY-minY),height=Math.max(.1,maxZ-minZ),cx0=(minX+maxX)/2,cy0=(minY+maxY)/2,span=Math.max(width,depth),unit=Math.min(w*.44/(span*1.72),h*.60/height)*state.fdmZoom,baseY=h*.77,yaw=state.fdmYaw,pitch=Math.max(-.5,Math.min(.8,state.fdmPitch)),cy=Math.cos(yaw),sy=Math.sin(yaw),groundSpan=span*1.65;
+      const project=(x,y,z)=>{const dx=x-cx0,dy=y-cy0,xx=dx*cy-dy*sy,yy=dx*sy+dy*cy;return [w*.5+(xx-yy*.42)*unit,baseY-yy*.25*unit-(z-minZ)*unit*Math.cos(pitch)]};
+      drawGroundGrid(project,w,h,groundSpan,minZ-.08);drawSoftShadow(w*.5,baseY,span*unit*.62);const machine=drawPrinterFrame(project,minZ-.12,maxZ+Math.max(.7,height*.18),Math.max(width*.76,.8),Math.max(depth*.76,.8));
+      const total=simLayerCount(),cursor=Math.max(0,Math.min(total,state.simCursor===null?total:state.simCursor)),complete=Math.min(total,Math.floor(cursor)),fraction=cursor>=total?1:cursor-complete,activeIndex=Math.min(total-1,Math.floor(cursor));let last=null;
+      function drawSegment(s,alpha=1){const a=project(s.x0,s.y0,s.z0),b=project(s.x1,s.y1,s.z1);if(!Number.isFinite(a[0]+a[1]+b[0]+b[1]))return;fdmCtx.strokeStyle=s.tool===0?bright.value:dark.value;fdmCtx.globalAlpha=alpha;fdmCtx.lineWidth=Math.max(.7,Math.min(10,s.width*unit*.78));fdmCtx.lineCap='round';fdmCtx.lineJoin='round';fdmCtx.beginPath();fdmCtx.moveTo(a[0],a[1]);fdmCtx.lineTo(b[0],b[1]);fdmCtx.stroke();last={x:s.x1,y:s.y1,z:s.z1,tool:s.tool}}
+      for(let i=0;i<complete;i++)for(const segment of paths.layers[i].segments)drawSegment(segment,.96);
+      if(fraction>0){const active=paths.layers[activeIndex].segments,count=Math.max(1,Math.ceil(active.length*fraction));for(let j=0;j<Math.min(count,active.length);j++)drawSegment(active[j],1)}
+      fdmCtx.globalAlpha=1;if(last){const p=project(last.x,last.y,last.z);fdmCtx.fillStyle='#fff';fdmCtx.beginPath();fdmCtx.arc(p[0],p[1],3.5,0,Math.PI*2);fdmCtx.fill();drawToolHead(project,last.x,last.y,last.z,last.tool,machine,false,null)}
+      const layer=paths.layers[activeIndex]||paths.layers[0],pxPerMm=unit*Math.hypot(cy-.42*sy,.25*sy);drawSimulationStatus(w,cursor,total);drawLowerCalibration(project,w,h,pxPerMm);
+      if(layer){fdmCtx.save();fdmCtx.fillStyle='rgba(25,22,23,.84)';fdmCtx.fillRect(12,h-42,Math.min(w-24,250),25);fdmCtx.fillStyle='#fff';fdmCtx.font='bold 11px Times New Roman';fdmCtx.textAlign='left';fdmCtx.textBaseline='middle';fdmCtx.fillText('LAYER '+String(activeIndex+1).padStart(3,'0')+' · Z '+layer.z.toFixed(3)+' mm · '+layer.segments.length.toLocaleString()+' PATHS',20,h-29.5);fdmCtx.restore()}
+    }
+    function drawGroundGrid(project,w,h,span,zPlane){
+      fdmCtx.strokeStyle='rgba(246,240,241,.12)';fdmCtx.lineWidth=1;
+      for(let i=-4;i<=4;i++){
+        const a=project(i*span*.25,-span,zPlane),b=project(i*span*.25,span,zPlane);
+        fdmCtx.beginPath();fdmCtx.moveTo(a[0],a[1]);fdmCtx.lineTo(b[0],b[1]);fdmCtx.stroke();
+        const c=project(-span,i*span*.25,zPlane),d=project(span,i*span*.25,zPlane);
+        fdmCtx.beginPath();fdmCtx.moveTo(c[0],c[1]);fdmCtx.lineTo(d[0],d[1]);fdmCtx.stroke()
+      }
+    }
+    function drawSoftShadow(cx,baseY,radius){
+      fdmCtx.save();fdmCtx.translate(cx,baseY+2);fdmCtx.scale(1,.34);
+      const shadow=fdmCtx.createRadialGradient(0,0,4,0,0,radius);
+      shadow.addColorStop(0,'rgba(8,7,8,.48)');shadow.addColorStop(1,'rgba(8,7,8,0)');
+      fdmCtx.fillStyle=shadow;fdmCtx.beginPath();fdmCtx.arc(0,0,radius,0,Math.PI*2);fdmCtx.fill();fdmCtx.restore()
+    }
+    function drawPrinterFrame(project,zFloor,zTop,hx,hy){
+      const corners=[[-hx,-hy,zFloor],[hx,-hy,zFloor],[hx,hy,zFloor],[-hx,hy,zFloor]];
+      fdmCtx.save();fdmCtx.beginPath();
+      corners.forEach((p,i)=>{const q=project(...p);if(i===0)fdmCtx.moveTo(q[0],q[1]);else fdmCtx.lineTo(q[0],q[1])});fdmCtx.closePath();
+      fdmCtx.fillStyle='rgba(208,204,205,.20)';fdmCtx.fill();fdmCtx.strokeStyle='rgba(247,241,242,.58)';fdmCtx.lineWidth=1.5;fdmCtx.stroke();
+      const fx=hx*1.08,fy=hy*1.08,posts=[[-fx,-fy],[fx,-fy],[fx,fy],[-fx,fy]];
+      fdmCtx.strokeStyle='rgba(220,215,216,.43)';fdmCtx.lineWidth=3;
+      posts.forEach(([x,y])=>{const a=project(x,y,zFloor),b=project(x,y,zTop);fdmCtx.beginPath();fdmCtx.moveTo(a[0],a[1]);fdmCtx.lineTo(b[0],b[1]);fdmCtx.stroke()});
+      fdmCtx.strokeStyle='rgba(241,236,237,.62)';fdmCtx.lineWidth=3;
+      for(const y of [-fy,fy]){const a=project(-fx,y,zTop),b=project(fx,y,zTop);fdmCtx.beginPath();fdmCtx.moveTo(a[0],a[1]);fdmCtx.lineTo(b[0],b[1]);fdmCtx.stroke()}
+      const railA=project(-fx,-fy,zTop-.12),railB=project(fx,-fy,zTop-.12);fdmCtx.strokeStyle='rgba(172,165,167,.8)';fdmCtx.lineWidth=5;fdmCtx.beginPath();fdmCtx.moveTo(railA[0],railA[1]);fdmCtx.lineTo(railB[0],railB[1]);fdmCtx.stroke();
+      const dockX=fx*1.06,dockY=[-hy*.48,hy*.48];
+      dockY.forEach((y,i)=>{const p=project(dockX,y,zTop-.14),label=i===0?'T0':'T1';fdmCtx.fillStyle='rgba(30,27,28,.82)';fdmCtx.fillRect(p[0]-14,p[1]-11,28,20);fdmCtx.strokeStyle='rgba(241,234,236,.58)';fdmCtx.lineWidth=1;fdmCtx.strokeRect(p[0]-14,p[1]-11,28,20);fdmCtx.fillStyle=i===0?bright.value:dark.value;fdmCtx.font='bold 10px Times New Roman';fdmCtx.textAlign='center';fdmCtx.textBaseline='middle';fdmCtx.fillText(label,p[0],p[1])});
+      fdmCtx.restore();return {dockX,dockY,zTop}
+    }
+    function drawToolHead(project,x,y,z,tool,machine,atDock=false,mixPct=null){
+      if(atDock&&machine){x=machine.dockX;y=machine.dockY[tool];z=machine.zTop-.14}
+      const tip=project(x,y,z),bodyX=tip[0]-11,bodyY=tip[1]-29,headColor=mixPct==null?(tool===0?bright.value:dark.value):mixColor(mixPct),headLabel=mixPct==null?'T'+tool:'TGT',headText=mixPct==null?(tool===0?'#302a22':'#fff'):mixTextColor(mixPct);
+      fdmCtx.save();fdmCtx.strokeStyle='rgba(250,246,247,.9)';fdmCtx.lineWidth=2;fdmCtx.beginPath();fdmCtx.moveTo(tip[0],tip[1]-5);fdmCtx.lineTo(tip[0],bodyY+15);fdmCtx.stroke();
+      fdmCtx.fillStyle=headColor;fdmCtx.strokeStyle='rgba(255,255,255,.9)';fdmCtx.lineWidth=1.2;fdmCtx.fillRect(bodyX,bodyY,22,16);fdmCtx.strokeRect(bodyX,bodyY,22,16);
+      fdmCtx.fillStyle=headText;fdmCtx.font='bold 8px Times New Roman';fdmCtx.textAlign='center';fdmCtx.textBaseline='middle';fdmCtx.fillText(headLabel,tip[0],bodyY+8);
+      fdmCtx.fillStyle='#faf4ea';fdmCtx.beginPath();fdmCtx.moveTo(tip[0]-4,tip[1]-7);fdmCtx.lineTo(tip[0]+4,tip[1]-7);fdmCtx.lineTo(tip[0],tip[1]);fdmCtx.closePath();fdmCtx.fill();fdmCtx.fillStyle='#fff';fdmCtx.beginPath();fdmCtx.arc(tip[0],tip[1],3,0,Math.PI*2);fdmCtx.fill();fdmCtx.restore()
+    }
+    function contourPerimeter(loop){let length=0;for(let i=0;i<loop.length;i++){const a=loop[i],b=loop[(i+1)%loop.length];length+=Math.hypot(b[0]-a[0],b[1]-a[1])}return length}
+    function longestContour(loops){let best=null,bestLength=-1;for(const loop of loops||[]){const length=contourPerimeter(loop);if(length>bestLength){best=loop;bestLength=length}}return best}
+    function sampleContour(loop,fraction){if(!loop||!loop.length)return [0,0];const position=Math.max(0,Math.min(1,fraction))*loop.length,index=Math.min(loop.length-1,Math.floor(position)),t=position-index,a=loop[index],b=loop[(index+1)%loop.length];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+    function drawContourProgress(project,loop,z,fraction,color){
+      if(!loop||loop.length<2||fraction<=0)return sampleContour(loop,0);
+      const amount=Math.min(loop.length,Math.max(0,fraction*loop.length)),last=Math.floor(amount),t=amount-last;
+      fdmCtx.beginPath();let q=project(loop[0][0],loop[0][1],z);fdmCtx.moveTo(q[0],q[1]);
+      for(let i=1;i<=Math.min(last,loop.length-1);i++){q=project(loop[i][0],loop[i][1],z);fdmCtx.lineTo(q[0],q[1])}
+      if(last<loop.length&&t>0){const a=loop[last],b=loop[(last+1)%loop.length],p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];q=project(p[0],p[1],z);fdmCtx.lineTo(q[0],q[1])}
+      if(last>=loop.length){q=project(loop[0][0],loop[0][1],z);fdmCtx.lineTo(q[0],q[1])}
+      fdmCtx.strokeStyle=color;fdmCtx.lineWidth=2.6;fdmCtx.lineCap='round';fdmCtx.lineJoin='round';fdmCtx.stroke();return sampleContour(loop,fraction)
+    }
+    function drawSimulationStatus(w,cursor,total){
+      const index=Math.min(total-1,Math.max(0,Math.floor(cursor))),darkPct=simLayerDarkShare(index),t0=(100-darkPct).toFixed(0),t1=darkPct.toFixed(0);
+      const label=cursor<=0?'READY · LAYER 0':`${state.simPlaying?'BUILDING':'LAYER PREVIEW'} · T0 ${t0}% / T1 ${t1}%`;
+      const width=Math.min(w-136,Math.max(122,label.length*6.2+22)),x=12,y=43;
+      fdmCtx.save();fdmCtx.fillStyle=state.simPlaying?'rgba(104,35,52,.95)':'rgba(25,22,23,.84)';fdmCtx.fillRect(x,y,width,25);fdmCtx.fillStyle='#fff';fdmCtx.font='bold 11px Times New Roman';fdmCtx.textAlign='center';fdmCtx.textBaseline='middle';fdmCtx.fillText(label,x+width/2,y+12.5);fdmCtx.restore()
+    }
+    // Public edition: export on this device only; no model upload or AR server.
+    let threeModulesPromise=null;
+    const arExport={loading:false,busy:false,version:0};
+    function arExportStatus(text,error=false){const node=$('#arExportStatus');node.textContent=text;node.classList.toggle('warning',error)}
+    function resetArExport(){arExport.version++}
+    function updateArExportControls(){
+      for(const id of ['saveGlb','saveUsdz'])$('#'+id).disabled=arExport.busy||arExport.loading||!state.mesh;
+      if(!state.mesh&&!arExport.loading)arExportStatus('Load a 3D model to save its current virtual shade gradient.');
+    }
+    function loadThreeExporters(){
+      if(threeModulesPromise)return threeModulesPromise;
+      threeModulesPromise=Promise.all([import('three'),import('three/addons/exporters/GLTFExporter.js'),import('three/addons/exporters/USDZExporter.js')]).then(([THREE,gltf,usdz])=>({THREE,GLTFExporter:gltf.GLTFExporter,USDZExporter:usdz.USDZExporter})).catch(error=>{threeModulesPromise=null;throw Error('3D 변환 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.')});return threeModulesPromise
+    }
+    function buildArScene(THREE){
+      const source=state.mesh;if(!source?.pos?.length)throw Error('먼저 3MF 또는 다른 3D 모델을 불러와 주세요.');
+      const scene=new THREE.Scene();scene.name='HAPC static tooth shade preview';
+      const geometry=new THREE.BufferGeometry(),positions=new Float32Array(source.pos.length),uv=new Float32Array(source.pos.length/3*2),shadeAxis=+axis.value,span=source.dims[shadeAxis]*source.scale,lo=-span/2,zMin=-source.dims[2]*source.scale/2;
+      if(!(span>0)||!(source.scale>0))throw Error('모델 크기를 읽을 수 없습니다. 파일을 다시 불러와 주세요.');
+      for(let i=0,j=0;i<source.pos.length;i+=3,j+=2){
+        const x=source.pos[i],y=source.pos[i+1],z=source.pos[i+2];
+        positions[i]=x/source.scale*.001;positions[i+1]=(z-zMin)/source.scale*.001;positions[i+2]=-y/source.scale*.001;
+        uv[j]=.5;uv[j+1]=Math.max(0,Math.min(1,(source.pos[i+shadeAxis]-lo)/span))
+      }
+      // An embedded gradient texture is retained by both GLB and Quick Look USDZ.
+      const strip=document.createElement('canvas');strip.width=2;strip.height=512;const context=strip.getContext('2d');
+      for(let y=0;y<strip.height;y++){context.fillStyle=mixColor(gradientDarkShare(1-y/(strip.height-1)));context.fillRect(0,y,2,1)}
+      const texture=new THREE.CanvasTexture(strip);texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=false;
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeVertexNormals();geometry.computeBoundingSphere();
+      const material=new THREE.MeshStandardMaterial({color:0xffffff,map:texture,roughness:.62,metalness:.01,side:THREE.DoubleSide}),model=new THREE.Mesh(geometry,material);model.name='Tooth model with shade gradient';model.castShadow=true;model.receiveShadow=true;scene.add(model);scene.updateMatrixWorld(true);return scene
+    }
+    function disposeArScene(scene){scene?.traverse(object=>{object.geometry?.dispose();if(object.material){object.material.map?.dispose();object.material.dispose()}})}
+    async function saveArModel(format){
+      if(!state.mesh||arExport.loading||arExport.busy)return;
+      const version=arExport.version,model=state.mesh;let scene=null;
+      const current=()=>version===arExport.version&&state.mesh===model&&!arExport.loading;
+      arExport.busy=true;updateArExportControls();arExportStatus('Preparing '+format.toUpperCase()+' on this device…');
+      try{
+        const libs=await loadThreeExporters();if(!current())return;
+        const shade=$('#shade').value;
+        scene=buildArScene(libs.THREE);
+        const bytes=format==='glb'?await new libs.GLTFExporter().parseAsync(scene,{binary:true,trs:true}):await new libs.USDZExporter().parseAsync(scene,{quickLookCompatible:true});
+        if(!current())return;
+        const mime=format==='glb'?'model/gltf-binary':'model/vnd.usdz+zip';
+        const url=URL.createObjectURL(new Blob([bytes],{type:mime})),link=document.createElement('a');
+        const base=String(model.name||'model').replace(/\.[^.]+$/,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(0,80)||'model';
+        link.href=url;link.download='HAPC-'+base+'-'+shade+'.'+format;document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        arExportStatus(format.toUpperCase()+' saved on this device · VITA '+shade+'. Transfer the file to your phone to view it there.');
+      }catch(error){if(current())arExportStatus(error.message||'Could not export the 3D model. Please retry.',true)}
+      finally{disposeArScene(scene);arExport.busy=false;updateArExportControls()}
+    }
+    function drawParametricPreview(w,h){
+      const zoom=state.fdmZoom,cx=w*.5,baseY=h*.78,pxPerMm=Math.min(23,h*.52/12)*zoom;
+      const rx=Math.min(w*.29,170)*zoom,ry=Math.min(h*.16,78)*zoom;
+      const cy=Math.cos(state.fdmYaw),sy=Math.sin(state.fdmYaw),pitch=Math.max(-.5,Math.min(.8,state.fdmPitch));
+      function project(x,y,z){
+        const xx=x*cy-y*sy,yy=x*sy+y*cy;
+        return [cx+xx-yy*.42,baseY-yy*.25-z*pxPerMm*Math.cos(pitch)]
+      }
+      drawGroundGrid(project,w,h,Math.max(rx,ry)*2.6,-.12);
+      drawSoftShadow(cx,baseY,rx*1.05);
+      const machine=drawPrinterFrame(project,-.12,12.65,rx*1.22,ry*1.48),total=state.layerMix.length||240,cursor=Math.max(0,Math.min(total,state.simCursor===null?total:state.simCursor)),complete=Math.min(total,Math.floor(cursor)),fraction=cursor>=total?1:cursor-complete,activeIndex=Math.min(total-1,Math.floor(cursor)),activeMix=state.layerMix[activeIndex]||0;
+      function poly(points,fill,stroke,lineWidth){
+        fdmCtx.beginPath();
+        points.forEach((p,i)=>{const q=project(p[0],p[1],p[2]);if(i===0)fdmCtx.moveTo(q[0],q[1]);else fdmCtx.lineTo(q[0],q[1])});
+        fdmCtx.closePath();fdmCtx.fillStyle=fill;fdmCtx.fill();
+        if(stroke){fdmCtx.strokeStyle=stroke;fdmCtx.lineWidth=lineWidth;fdmCtx.stroke()}
+      }
+      const points=56;
+      for(let i=0;i<complete;i++){
+        const p=(i+.5)/total,z=p*12,shoulder=Math.max(0,Math.min(1,p/.19)),taper=Math.max(0,Math.min(1,(p-.76)/.24));
+        const smooth=v=>v*v*(3-2*v),width=(.66+.34*smooth(shoulder))*(1-.13*smooth(taper));
+        const depth=(.72+.28*smooth(shoulder))*(1-.11*smooth(Math.max(0,Math.min(1,(p-.8)/.2))));
+        const mix=state.layerMix[i]||0,idx=mixIndex(mix),contour=[];
+        for(let j=0;j<points;j++){
+          const a=j*2*Math.PI/points;
+          const cusps=1+(.018+.055*smooth(Math.max(0,Math.min(1,(p-.58)/.42))))*Math.cos(4*a+.25)+.018*Math.cos(7*a-.7);
+          contour.push([Math.cos(a)*rx*width*cusps,Math.sin(a)*ry*depth*cusps,z])
+        }
+        const selected=i+1===state.activeLayerNo;
+        poly(contour,state.litPalette[idx][7],selected?'#fff0f2':'rgba(39,33,34,'+(i%2?.27:.39)+')',selected?2.1:.62)
+      }
+      const p=(activeIndex+.5)/total,z=p*12,shoulder=Math.max(0,Math.min(1,p/.19)),taper=Math.max(0,Math.min(1,(p-.76)/.24)),smooth=v=>v*v*(3-2*v),width=(.66+.34*smooth(shoulder))*(1-.13*smooth(taper)),depth=(.72+.28*smooth(shoulder))*(1-.11*smooth(Math.max(0,Math.min(1,(p-.8)/.2)))),contour=[];
+      for(let j=0;j<points;j++){const a=j*2*Math.PI/points,cusps=1+(.018+.055*smooth(Math.max(0,Math.min(1,(p-.58)/.42))))*Math.cos(4*a+.25)+.018*Math.cos(7*a-.7);contour.push([Math.cos(a)*rx*width*cusps,Math.sin(a)*ry*depth*cusps,z])}
+      const tipXY=drawContourProgress(project,contour,z,fraction,mixColor(activeMix));
+      const swapping=state.simTransition&&performance.now()-state.simTransition.start<state.simTransition.duration;
+      drawToolHead(project,tipXY[0],tipXY[1],z,0,machine,!!swapping,activeMix);
+      drawSimulationStatus(w,cursor,total);
+      drawLowerCalibration(project,w,h,pxPerMm);
+    }
+    function buildSliceContours(mesh,h,step,total){
+      const old=state.sliceCache;
+      if(old&&old.mesh===mesh&&old.step===step&&old.total===total)return old.layers;
+      const layerSegments=Array.from({length:total},()=>[]),pos=mesh.pos,faces=mesh.faces,edgeA=[0,1,2],edgeB=[1,2,0];
+      for(let f=0;f<faces;f++){
+        const base=f*9,z0=pos[base+2],z1=pos[base+5],z2=pos[base+8];
+        const zMin=-h*mesh.scale/2,minMm=(Math.min(z0,z1,z2)-zMin)/mesh.scale,maxMm=(Math.max(z0,z1,z2)-zMin)/mesh.scale;
+        const first=Math.max(0,Math.floor(minMm/step)-1),last=Math.min(total-1,Math.ceil(maxMm/step)+1);
+        for(let li=first;li<=last;li++){
+          const center=layerCenter(h,li,step),plane=zMin+center*mesh.scale;
+          if(plane<=Math.min(z0,z1,z2)||plane>=Math.max(z0,z1,z2))continue;
+          const hits=[];
+          for(let e=0;e<3;e++){
+            const ia=base+edgeA[e]*3,ib=base+edgeB[e]*3,za=pos[ia+2],zb=pos[ib+2];
+            if((za<=plane&&zb>plane)||(zb<=plane&&za>plane)){
+              const t=(plane-za)/(zb-za),point=[pos[ia]+t*(pos[ib]-pos[ia]),pos[ia+1]+t*(pos[ib+1]-pos[ia+1])];
+              if(!hits.some(q=>Math.hypot(q[0]-point[0],q[1]-point[1])<1e-6))hits.push(point)
+            }
+          }
+          if(hits.length===2)layerSegments[li].push(hits)
+        }
+      }
+      const layers=layerSegments.map(segments=>{
+        const nodes=new Map();
+        function nodeFor(point){
+          const key=Math.round(point[0]*1e5)+':'+Math.round(point[1]*1e5);
+          if(!nodes.has(key))nodes.set(key,{key,point,edges:[]});
+          return nodes.get(key)
+        }
+        for(const seg of segments){
+          const a=nodeFor(seg[0]),b=nodeFor(seg[1]);
+          if(a.key===b.key)continue;
+          const edge={a:a.key,b:b.key,used:false};a.edges.push(edge);b.edges.push(edge)
+        }
+        const loops=[];
+        for(const node of nodes.values())for(const firstEdge of node.edges){
+          if(firstEdge.used)continue;
+          const start=node.key;let current=start,edge=firstEdge,loop=[node.point],closed=false,guard=0;
+          while(edge&&guard++<=segments.length+1){
+            edge.used=true;
+            const next=edge.a===current?edge.b:edge.a;
+            if(next===start){closed=true;break}
+            const nextNode=nodes.get(next);if(!nextNode)break;
+            loop.push(nextNode.point);current=next;
+            edge=nextNode.edges.find(candidate=>!candidate.used)
+          }
+          if(closed&&loop.length>=3){
+            let area=0;for(let i=0,j=loop.length-1;i<loop.length;j=i++)area+=loop[j][0]*loop[i][1]-loop[i][0]*loop[j][1];
+            if(Math.abs(area)>1e-7)loops.push(loop)
+          }
+        }
+        return loops
+      });
+      state.sliceCache={mesh,step,total,layers};
+      return layers
+    }
+    function drawStlLayerPreview(w,h){
+      const mesh=state.mesh,total=state.layerMix.length,step=+layerHeight.value;
+      const loops=buildSliceContours(mesh,mesh.dims[2],step,total),zoom=state.fdmZoom;
+      const cx=w*.5,baseY=h*.78,unit=Math.min(w*.24,h*.31)*zoom;
+      const cy=Math.cos(state.fdmYaw),sy=Math.sin(state.fdmYaw),pitch=Math.max(-.5,Math.min(.8,state.fdmPitch));
+      const zMin=-mesh.dims[2]*mesh.scale/2;
+      function project(x,y,z){
+        const xx=x*cy-y*sy,yy=x*sy+y*cy;
+        return [cx+(xx-yy*.42)*unit,baseY-yy*.25*unit-(z-zMin)*unit*Math.cos(pitch)]
+      }
+      const cursor=Math.max(0,Math.min(total,state.simCursor===null?total:state.simCursor)),complete=Math.min(total,Math.floor(cursor)),fraction=cursor>=total?1:cursor-complete,activeIndex=Math.min(total-1,Math.floor(cursor)),activeMix=state.layerMix[activeIndex]||0,zTop=zMin+mesh.dims[2]*mesh.scale+.32;
+      drawGroundGrid(project,w,h,2.3,zMin-.06);drawSoftShadow(cx,baseY,unit*1.05);
+      const machine=drawPrinterFrame(project,zMin-.08,zTop,1.28,1.28);
+      for(let i=0;i<complete;i++){
+        const contours=loops[i];if(!contours||!contours.length)continue;
+        fdmCtx.beginPath();
+        contours.forEach(loop=>{
+          loop.forEach((point,j)=>{
+            const q=project(point[0],point[1],zMin+layerCenter(mesh.dims[2],i,step)*mesh.scale);
+            if(j===0)fdmCtx.moveTo(q[0],q[1]);else fdmCtx.lineTo(q[0],q[1])
+          });
+          fdmCtx.closePath()
+        });
+        const mix=state.layerMix[i]||0,selected=i+1===state.activeLayerNo;
+        fdmCtx.fillStyle=state.litPalette[mixIndex(mix)][7];fdmCtx.fill('evenodd');
+        fdmCtx.strokeStyle=selected?'#fff0f2':'rgba(39,33,34,.34)';
+        fdmCtx.lineWidth=selected?2:.55;fdmCtx.stroke()
+      }
+      const contours=loops[activeIndex]||[];let activeLoop;
+      if(state.simPathCache&&state.simPathCache.mesh===mesh&&state.simPathCache.step===step&&state.simPathCache.total===total&&state.simPathCache.index===activeIndex)activeLoop=state.simPathCache.loop;
+      else{activeLoop=longestContour(contours);state.simPathCache={mesh,step,total,index:activeIndex,loop:activeLoop}}
+      const layerZ=zMin+layerCenter(mesh.dims[2],activeIndex,step)*mesh.scale,point=drawContourProgress(project,activeLoop,layerZ,fraction,mixColor(activeMix)),swapping=state.simTransition&&performance.now()-state.simTransition.start<state.simTransition.duration;
+      drawToolHead(project,point[0],point[1],layerZ,0,machine,!!swapping,activeMix);
+      drawSimulationStatus(w,cursor,total);
+      const pxPerMm=unit*mesh.scale*Math.hypot(cy-.42*sy,.25*sy);drawLowerCalibration(project,w,h,pxPerMm);
+    }
+    function updateUI(rebuild=false){const i=+incisal.value,c=+cervical.value;$('#incisalOut').textContent=`Bright ${100-i}% · Dark ${i}%`;$('#cervicalOut').textContent=`Bright ${100-c}% · Dark ${c}%`;$('#brightHex').textContent=bright.value.toUpperCase();$('#darkHex').textContent=dark.value.toUpperCase();$('#shadeLabel').textContent=`VITA ${$('#shade').value} · best single-blend estimate`;$('#shadeCode').textContent=`VITA ${$('#shade').value}`;$('#layerOut').textContent=(+layerHeight.value).toFixed(2)+' mm virtual';$('#curveOut').textContent=+curve.value===100?'Linear':+curve.value<100?'Gentle curve':'Steeper curve';$('#planMode').textContent=state.autoMatch?'AUTO MATCH · axial gradient applied':'MANUAL GRADIENT · axial ratio profile';const bl=filamentLab('bright',bright),dl=filamentLab('dark',dark),low=labRgb(bl.map((v,j)=>v+(dl[j]-v)*c/100)),high=labRgb(bl.map((v,j)=>v+(dl[j]-v)*i/100)),isHigh=$('input[name="incisalSide"]:checked').value==='high';$('#gradient').style.background=isHigh?`linear-gradient(90deg,${hex(low)},${hex(high)})`:`linear-gradient(90deg,${hex(high)},${hex(low)})`;$('#gradientStart').textContent=isHigh?'Cervical · darker':'Incisal · lighter';$('#gradientEnd').textContent=isHigh?'Incisal · lighter':'Cervical · darker';if(rebuild)buildPalette();updateMatch();updatePlan();schedule();updateArExportControls()}
+    function saveCsv(){if(!state.mesh)return;let h=state.mesh.dims[+axis.value],n=Math.max(1,Math.ceil(h/(+layerHeight.value))),plan=makeLayerSchedule(h,n,+layerHeight.value),lines=['shade,virtual_layer,axis_height_mm,target_T0_percent,target_T1_percent,idealized_blend_hex,virtual_layer_height_mm,slicer_layer_height_mm,nozzle_mm,material_family,support_type,support_angle_deg,support_build_plate_only'];for(let i=0;i<n;i++){let z=layerCenter(h,i,+layerHeight.value),target=plan.mixes[i],t0=100-target;lines.push(`${$('#shade').value},${i+1},${z.toFixed(3)},${t0.toFixed(1)},${target.toFixed(1)},${mixColor(target)},${(+layerHeight.value).toFixed(2)},${(+slicerLayerHeight.value).toFixed(2)},${(+$('#nozzleDiameter').value).toFixed(1)},${$('#materialFamily').value},${$('#supportMode').value},${$('#supportAngle').value},${$('#supportBedOnly').checked?1:0}`)}const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=`VITA_${$('#shade').value}_linear-shade-plan.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+    $('#chooseFile').addEventListener('click',()=>$('#stlFile').click());$('#stlFile').addEventListener('change',e=>{setFile(e.target.files[0]);e.target.value=''});$('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').style.background='#f3e9ec'});$('#drop').addEventListener('dragleave',()=>$('#drop').style.background='');$('#drop').addEventListener('drop',e=>{e.preventDefault();$('#drop').style.background='';setFile(e.dataTransfer.files[0])});
+    [bright,dark].forEach(x=>x.addEventListener('input',()=>{setLabFromSwatch(x===bright?'bright':'dark',x.value);applyAutoRatio()}));$('#shade').addEventListener('change',()=>{setShadeTarget();applyAutoRatio()});['targetL','targetA','targetB'].forEach(id=>$('#'+id).addEventListener('input',applyAutoRatio));['brightL','brightA','brightB','darkL','darkA','darkB'].forEach(id=>$('#'+id).addEventListener('input',applyAutoRatio));$('#brightName').addEventListener('input',updateStack);$('#darkName').addEventListener('input',updateStack);$('#autoRatio').addEventListener('click',applyAutoRatio);
+    [incisal,cervical].forEach(x=>x.addEventListener('input',()=>{state.autoMatch=false;updateUI()}));[curve,layerHeight,axis].forEach(x=>x.addEventListener('input',()=>updateUI()));[curve,layerHeight,axis].forEach(x=>x.addEventListener('change',()=>{if(x===curve&&state.autoMatch)applyAutoRatio();else updateUI()}));$$('input[name="incisalSide"]').forEach(x=>x.addEventListener('change',()=>state.autoMatch?applyAutoRatio():updateUI()));$('#saveCsv').addEventListener('click',saveCsv);
+    $('#nozzleDiameter').addEventListener('change',()=>{rebuildSlicerLayerOptions(+$('[id="nozzleDiameter"]').value,+slicerLayerHeight.value);updateProfileStatus();updateStack()});
+    ['materialFamily','slicerLayerHeight','supportMode','supportAngle','firstLayerHeight','processPreset'].forEach(id=>$('#'+id).addEventListener('input',updateProfileStatus));['materialFamily','slicerLayerHeight','supportMode','supportBedOnly'].forEach(id=>$('#'+id).addEventListener('change',updateProfileStatus));$('#supportBedOnly').addEventListener('input',updateProfileStatus);
+    $('#resetView').addEventListener('click',()=>{state.yaw=-.42;state.pitch=.22;state.distance=4.1;state.cache=null;schedule()});
+    $('#resetFdmView').addEventListener('click',()=>{state.fdmYaw=-.42;state.fdmPitch=.22;state.fdmZoom=1;schedule()});
+    $('#simPlay').addEventListener('click',startTimelapse);$('#simReset').addEventListener('click',resetTimelapse);
+    $('#simSpeed').addEventListener('change',e=>{state.simRate=Math.max(1,+e.target.value||30);if(state.simPlaying)state.simLastFrame=0});
+    $('#simScrub').addEventListener('input',e=>{pauseTimelapse();const total=simLayerCount();state.simCursor=total*(+e.target.value/1000);state.simTransition=null;selectSimulationLayerIndex(Math.min(total-1,Math.floor(state.simCursor)));syncSimUI();drawFdmPreview()});
+    $('#saveGlb').addEventListener('click',()=>saveArModel('glb'));$('#saveUsdz').addEventListener('click',()=>saveArModel('usdz'));
+    function bindViewport(view,isFdm){
+      const dragKey=isFdm?'fdmDrag':'drag';
+      view.addEventListener('pointerdown',e=>{state[dragKey]={x:e.clientX,y:e.clientY};view.setPointerCapture(e.pointerId)});
+      view.addEventListener('pointermove',e=>{
+        const drag=state[dragKey];if(!drag)return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;state[dragKey]={x:e.clientX,y:e.clientY};
+        if(isFdm){state.fdmYaw+=dx*.008;state.fdmPitch=Math.max(-1.1,Math.min(1.1,state.fdmPitch+dy*.008))}
+        else{state.yaw+=dx*.008;state.pitch=Math.max(-1.35,Math.min(1.35,state.pitch+dy*.008));state.cache=null}
+        schedule()
+      });
+      for(const ev of ['pointerup','pointercancel'])view.addEventListener(ev,()=>{state[dragKey]=null});
+      view.addEventListener('wheel',e=>{
+        e.preventDefault();
+        if(isFdm)state.fdmZoom=Math.max(.68,Math.min(1.35,state.fdmZoom*(e.deltaY<0?1.08:.92)));
+        else state.distance=Math.max(2.3,Math.min(8,state.distance+Math.sign(e.deltaY)*.18));
+        schedule()
+      },{passive:false})
+    }
+    bindViewport(canvas,false);bindViewport(fdmCanvas,true);window.addEventListener('resize',schedule);rebuildSlicerLayerOptions(.4,.14);updateProfileStatus();setLabFromSwatch('bright',bright.value);setLabFromSwatch('dark',dark.value);setShadeTarget();buildPalette();applyAutoRatio();updateArExportControls();
+  })();
+  </script>
+</body>
+</html>
